@@ -424,7 +424,7 @@ a.rr:hover{color:var(--pur)}.rr .num{text-align:right;color:var(--pur);font-size
 .pin:hover{transform:rotate(0) translateY(-8px) scale(1.02)}
 .tape{position:absolute;top:-12px;left:50%;width:70px;height:24px;margin-left:-35px;background:rgba(245,180,0,.55);transform:rotate(-4deg);z-index:2}
 .pcard{position:relative;aspect-ratio:3/4;overflow:hidden;container-type:inline-size;box-shadow:0 18px 40px rgba(30,16,54,.22);color:#fff;isolation:isolate}
-.pcap{display:grid;gap:2px;margin-top:12px;font-size:13px;line-height:1.3;color:var(--mute)}.pcap b,.pcap span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pcap b{color:var(--ink);font-weight:500}
+.pcap{display:grid;gap:2px;margin-top:12px;font-size:13px;line-height:1.3;color:var(--mute)}.pcap b,.pcap span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pcap small{font-size:12px;line-height:1.35;opacity:.85}.pcap b{color:var(--ink);font-weight:500}
 .slot{position:absolute;display:grid;place-items:center;align-content:center;gap:1.5cqw;overflow:hidden;font:400 3.6cqw/1 "Departure Mono",monospace;text-transform:lowercase}
 .slot svg{width:9cqw;height:9cqw;opacity:.8}.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .jn{font-family:"Jersey 10",Jaro,sans-serif;line-height:.8}
@@ -437,9 +437,9 @@ a.rr:hover{color:var(--pur)}.rr .num{text-align:right;color:var(--pur);font-size
 .nug .bars{position:absolute;left:0;right:0;bottom:0;height:4.4cqw;background:linear-gradient(#FEC524 0 30%,#8B2131 30%)}
 /* canucks — throwback arch */
 .van{background:#00205B}.van::before{content:"";position:absolute;left:-20%;right:-20%;bottom:31cqw;height:18cqw;background:#00843D;transform:rotate(-12deg);z-index:-1}
-.van .slot{right:7cqw;top:8cqw;width:62cqw;height:84cqw;border-radius:31cqw 31cqw 3cqw 3cqw;border:1cqw solid #fff;background:#0B3A7E;color:#fff}
+.van .slot{right:8cqw;top:9cqw;width:46cqw;height:60cqw;border-radius:23cqw 23cqw 3cqw 3cqw;border:1cqw solid #fff;background:#0B3A7E;color:#fff}
 .van .vn{position:absolute;left:5cqw;bottom:7cqw;writing-mode:vertical-rl;transform:rotate(180deg);font:400 15.5cqw/1 Jaro,sans-serif;white-space:nowrap}
-.van .badge{position:absolute;left:21cqw;top:76cqw;width:24cqw;height:24cqw;border-radius:50%;background:#fff;color:#00205B;display:grid;place-items:center;font-size:15cqw;box-shadow:0 0 0 1.2cqw #00843D}
+.van .badge{position:absolute;left:34cqw;top:56cqw;width:24cqw;height:24cqw;border-radius:50%;background:#fff;color:#00205B;display:grid;place-items:center;font-size:15cqw;box-shadow:0 0 0 1.2cqw #00843D}
 .van .meta{position:absolute;right:7cqw;bottom:6cqw;text-align:right;font:400 4cqw/1.25 "Midnight Letters",sans-serif}.van .meta b{display:block;font-size:6.4cqw}
 /* broncos — type poster */
 .den{background:#FB4F14;color:#002244}.den .two{position:absolute;left:-5cqw;bottom:-20cqw;font-size:150cqw;color:#002244}
@@ -460,14 +460,14 @@ a.rr:hover{color:var(--pur)}.rr .num{text-align:right;color:var(--pur);font-size
 .tor .pos{position:absolute;left:2cqw;top:2cqw;width:15cqw;height:15cqw;border-radius:50%;background:#E8291C;color:#fff;display:grid;place-items:center;font:400 6cqw/1 Jaro,sans-serif;box-shadow:0 0 0 1cqw #fff}
 .tor .tm{position:absolute;right:6cqw;top:7cqw;padding:1.2cqw 2.4cqw;background:#E8291C;color:#fff;font:400 3.6cqw/1 "Departure Mono",monospace;border-radius:1cqw}
 .tor .rib{position:absolute;left:-3cqw;right:30cqw;bottom:13cqw;padding:2.4cqw 4cqw;background:#E8291C;color:#fff;transform:skewX(-10deg);box-shadow:1.2cqw 1.2cqw 0 #fff}
-.tor .rib span{display:block;transform:skewX(10deg);font:italic 600 8.4cqw/1 "Midnight Letters",sans-serif;white-space:nowrap}
+.tor .rib small{display:block;transform:skewX(10deg);font:400 3.8cqw/1 "Departure Mono",monospace;margin-bottom:1.2cqw}.tor .rib span{display:block;transform:skewX(10deg);font:italic 600 8.4cqw/1 "Midnight Letters",sans-serif;white-space:nowrap}
 .tor .no{position:absolute;right:12cqw;bottom:12cqw;font-size:17cqw;color:#fff}
 .pin{cursor:zoom-in;outline:none}.pin:focus-visible .pcard{outline:3px solid var(--pur);outline-offset:4px}
 #lb .pz{display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,56px);width:100%;height:100%}
 #lb .pzc{width:min(440px,calc((100vh - 200px)*.75),86vw);flex:none}#lb .pzc .pcard{box-shadow:0 30px 80px rgba(0,0,0,.5)}
 #lb .pzi{width:min(300px,100%);margin:0;display:grid;gap:14px}#lb .pzi h3{margin:0;font:400 clamp(32px,4vw,48px)/1 Jaro,sans-serif;color:#f4f1ec}
 #lb .pzi div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);font-size:15px}
-#lb .pzi dt{color:rgba(244,241,236,.55);font-size:13px}#lb .pzi dd{margin:0}#lb .pzc.ph{width:min(560px,86vw)}#lb .gwrap{width:100%;display:grid;place-items:center}#lb .pzi .pzt{width:150px;margin-top:6px}
+#lb .pzi dt{color:rgba(244,241,236,.55);font-size:13px}#lb .pzi dd{margin:0}#lb .pzi dd a{color:inherit;text-decoration:underline;text-underline-offset:3px}#lb .pzc.ph{width:min(560px,86vw)}#lb .gwrap{width:100%;display:grid;place-items:center}#lb .pzi .pzt{width:150px;margin-top:6px}
 @media(max-width:760px){#lb .pz{flex-direction:column;gap:16px}#lb .pzc{width:min(68vw,calc((100vh - 400px)*.75))}#lb .pzi{width:min(340px,100%);gap:8px}#lb .pzi h3{font-size:28px}#lb .pzi div{padding-top:8px}}
 @media(max-width:1000px){.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,20px)}
@@ -548,8 +548,8 @@ footer{min-height:calc(100svh - 64px);display:flex;flex-direction:column}footer>
 <template id="getty-murray"><a id='x82-T43cSzViUr8qKdUGkw' class='gie-single' href='https://www.gettyimages.com/detail/918037578' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'x82-T43cSzViUr8qKdUGkw',sig:'DqXjtoxqmtoBhkAKw2d0YuWVVKm-Qc4PS7_K6TTW14U=',w:'396px',h:'594px',items:'918037578',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script></template>
 <template id="getty-hoglander"><a id='nwHu2Z3HSH9QQZrq3bmdeA' class='gie-single' href='https://www.gettyimages.com/detail/2269433252' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'nwHu2Z3HSH9QQZrq3bmdeA',sig:'Y33oBm0rDSe6Kaz43FqdOCFDMTDtQ4GGSccfx7bJdaY=',w:'594px',h:'419px',items:'2269433252',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script></template>
 <template id="getty-surtain"><a id='FFgPvLtFRBNP0TX5aiTpzA' class='gie-single' href='https://www.gettyimages.com/detail/2303055085' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'FFgPvLtFRBNP0TX5aiTpzA',sig:'kcDLas_WebiH67F0sVh0gXCKZ7JM_WMGD4Jxrpm6haY=',w:'594px',h:'396px',items:'2303055085',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script></template>
-<template id="getty-clement"><a id='WW92iFCjQqdpl6-G40mfSg' class='gie-single' href='https://www.gettyimages.com/detail/2278129944' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'WW92iFCjQqdpl6-G40mfSg',sig:'iVi4A9IolwnUB5k3qsHlmETCRkpI1AqdTKnmnlI0l6o=',w:'500px',h:'594px',items:'2278129944',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script></template>
-<template id="getty-blackmon"><a id='7lsFLPrTTwNmGqTOpAk7Nw' class='gie-single' href='https://www.gettyimages.com/detail/2291507056' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'7lsFLPrTTwNmGqTOpAk7Nw',sig:'o9Hv8gFsTsTwKnxD25JVbwLokSHkL09W0BYtgY4vYNM=',w:'440px',h:'594px',items:'2291507056',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script></template>
+<template id="getty-guerrero"></template>
+<template id="getty-priso"></template>
 <footer id="foot"><div class="wrap">
   <div class="cta"><div class="label" style="color:#9f99a9;margin-bottom:12px">got a stat, a project or a game worth shooting?</div>
   <a class="big" href="#contact" data-c="big" data-cl="say hi">let’s talk <span>sports.</span></a></div>
@@ -712,7 +712,7 @@ const PHOTOS=[];
 const CHAP=['nature','sports','city','people'];
 const DESIGN=[
  {title:'Logo system',kind:'identity',note:'Seven project marks on one dark purple tile, one purple, one gold accent each.',logos:true},
- {title:'Posters',kind:'posters',note:'Five player cards: Murray, Höglander, Surtain II, Clement, Blackmon.'},
+ {title:'Posters',kind:'posters',note:'Five player cards: Murray, Höglander, Surtain II, Guerrero Jr., Priso.'},
  {title:'Type studies',kind:'typography',note:'PLACEHOLDER — lettering, numerals, scoreboards.'},
  {title:'Sports graphics',kind:'graphics',note:'PLACEHOLDER — game-day graphics and stat cards.'},
  {title:'Layouts',kind:'editorial',note:'PLACEHOLDER — spreads and page experiments.'},
@@ -889,22 +889,22 @@ function photography(){
  <section class="imm" id="imm">${html.join('')}</section>
  <nav class="rail" id="rail" aria-label="Photo chapters">${CHAP.map(c=>`<button data-go="ch-${c}" aria-label="${esc(c)}"><span class="num">${esc(c)}</span></button>`).join('')}</nav>`}
 const POST=[
- {k:'nug',g:'murray',first:'Jamal',last:'Murray',num:'27',pos:'point guard',team:'Denver Nuggets',fmt:'modern hardwood',photo:''},
- {k:'van',g:'hoglander',first:'Nils',last:'Höglander',num:'21',pos:'left wing',team:'Vancouver Canucks',fmt:'throwback arch',photo:''},
- {k:'den',g:'surtain',first:'Pat',last:'Surtain II',num:'2',pos:'cornerback',team:'Denver Broncos',fmt:'type poster',photo:''},
- {k:'tor',g:'clement',first:'Ernie',last:'Clement',num:'22',pos:'third base',team:'Toronto Blue Jays',fmt:"'80s cardboard",photo:''},
- {k:'wfc',g:'blackmon',first:'Tristan',last:'Blackmon',num:'33',pos:'defender',team:'Vancouver Whitecaps FC',fmt:'matchday programme',photo:''}
+ {k:'nug',g:'murray',first:'Jamal',last:'Murray',num:'27',pos:'point guard',team:'Denver Nuggets',fmt:'modern hardwood',photo:'photos/murray.jpg',credit:{au:'All-Pro Reels',lic:'CC BY-SA 2.0',src:'https://commons.wikimedia.org/wiki/File:Jamal_Murray_2020_(cropped).jpg',lu:'https://creativecommons.org/licenses/by-sa/2.0'}},
+ {k:'van',g:'hoglander',first:'Nils',last:'Höglander',num:'21',pos:'left wing',team:'Vancouver Canucks',fmt:'throwback arch',photo:'photos/hoglander.jpg',credit:{au:'Northwest',lic:'CC BY-SA 4.0',src:'https://commons.wikimedia.org/wiki/File:Nils_H%C3%B6glander,_October_2021_(cropped).jpg',lu:'https://creativecommons.org/licenses/by-sa/4.0'}},
+ {k:'den',g:'surtain',first:'Pat',last:'Surtain II',num:'2',pos:'cornerback',team:'Denver Broncos',fmt:'type poster',photo:'photos/surtain.jpg',credit:{au:'All-Pro Reels from District of Columbia, USA',lic:'CC BY-SA 2.0',src:'https://commons.wikimedia.org/wiki/File:Patrick_Surtain_2021_(51650411936)_(cropped).jpg',lu:'https://creativecommons.org/licenses/by-sa/2.0'}},
+ {k:'tor',g:'guerrero',first:'Vladimir',last:'Guerrero Jr.',num:'27',pos:'first base',ab:'1B',team:'Toronto Blue Jays',fmt:"'80s cardboard",photo:'photos/guerrero.jpg',credit:{au:'All-Pro Reels from District of Columbia, USA',lic:'CC BY-SA 2.0',src:'https://commons.wikimedia.org/wiki/File:Blue_Jays_Vladimir_Guerrero_jogs_back_to_dugout_July_27,_2020_(50161781342).jpg',lu:'https://creativecommons.org/licenses/by-sa/2.0'}},
+ {k:'wfc',g:'priso',first:'Ralph',last:'Priso',num:'6',pos:'defender',team:'Vancouver Whitecaps FC',fmt:'matchday programme',photo:'photos/priso.jpg',credit:{au:'IDontHaveSkype',lic:'CC BY 4.0',src:'https://commons.wikimedia.org/wiki/File:Ralph_Priso,_Vancouver_Whitecaps_FC_v_San_Jose_Earthquakes_2026-03-21_(cropped).jpg',lu:'https://creativecommons.org/licenses/by/4.0'}}
 ];
 function poster(p){
  const cam='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
- const slot=`<div class="slot">${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.first+' '+p.last)}" loading="lazy">`:cam+'<span>coming soon</span>'}</div>`;
+ const slot=`<div class="slot">${cam}<span>coming soon</span>${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.first+' '+p.last)}" loading="lazy" onerror="this.remove()">`:''}</div>`;
  const F=esc(p.first),L=esc(p.last),N=esc(p.num),P=esc(p.pos),T=esc(p.team);
  const lbl=`aria-label="${F} ${L}, number ${N}, ${P}, ${T}"`;
  if(p.k==='nug')return `<div class="pcard nug" role="img" ${lbl}><span class="big jn">${N}</span><span class="hd">${T.toLowerCase()}</span>${slot}<div class="nm"><div class="ps">${P}</div><div class="fn">${F.toLowerCase()}</div><div class="ln">${L.toUpperCase()}</div></div><span class="no jn">#${N}</span><i class="bars"></i></div>`;
  if(p.k==='van')return `<div class="pcard van" role="img" ${lbl}>${slot}<span class="vn">${L.toUpperCase()}</span><span class="badge jn">${N}</span><div class="meta"><b>${F.toLowerCase()}</b>${P}<br>${T.toLowerCase()}</div></div>`;
  if(p.k==='den')return `<div class="pcard den" role="img" ${lbl}><span class="two jn">${N}</span><div class="tn">${F.toUpperCase()}<br>${L.toUpperCase()}</div><span class="pill">cb</span>${slot}<div class="foot">${T.toLowerCase()}<br>${P}</div></div>`;
  if(p.k==='wfc')return `<div class="pcard wfc" role="img" ${lbl}>${slot}<span class="no jn">${N}</span><span class="ps">${P}</span><div class="nm"><div class="fn">${F.toLowerCase()}</div><div class="ln">${L.toUpperCase()}</div></div><div class="tl">${T.toLowerCase()}</div></div>`;
- return `<div class="pcard tor" role="img" ${lbl}><div class="in">${slot}<span class="tm">${T.toLowerCase()}</span></div><span class="pos">3B</span><div class="rib"><span>${F} ${L}</span></div><span class="no jn">${N}</span></div>`;
+ return `<div class="pcard tor" role="img" ${lbl}><div class="in">${slot}<span class="tm">${T.toLowerCase()}</span></div><span class="pos">${esc(p.ab||'')}</span><div class="rib"><small>${F.toLowerCase()}</small><span>${L}</span></div><span class="no jn">${N}</span></div>`;
 }
 function design(){
  const LG=[['pick-six','Pick Six','bracket + six'],['shootaround','Shootaround','five balls, one path'],['headcount','Headcount','tally marks, struck through'],['rookie-season','Rookie Season','four sports, one ball'],['commissioner','Commissioner','the draft board'],['called-it','Called It','crystal ball, trending up'],['ticketscout','TicketScout','a ticket under the glass']];
@@ -1077,7 +1077,7 @@ const gieLoad=c=>{window.gie=window.gie||function(f){(gie.q=gie.q||[]).push(f)};
  if(!gieJs){gieJs=true;const sc=document.createElement('script');sc.src='https://embed-cdn.gettyimages.com/widgets.js';sc.async=true;document.body.appendChild(sc)}};
 const lbPoster=()=>{const p=POST[lbL[lbI]],c=GETTY(p.g),ph=lbPh&&c,row=(k,v)=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
  const view=ph?`<div class="gwrap"><a id="${c.id}" class="gie-single" href="https://www.gettyimages.com/detail/${c.items}" target="_blank" rel="noopener" style="color:#a7a7a7;text-decoration:none;font-weight:normal!important;border:none;display:inline-block">Embed from Getty Images</a></div>`:poster(p);
- $('#lbs').innerHTML=`<div><div class="pz"><div class="pzc${ph?' ph':''}">${view}</div><dl class="pzi"><h3>${esc(p.first+' '+p.last)}</h3>${row('team',p.team)}${row('number','#'+p.num)}${row('position',p.pos)}${row('format',p.fmt)}${row('photo',c?'Getty Images':p.photo?'my own shot':'coming soon')}${c?`<button class="pzt" data-pzt>${ph?'view poster':'view photo'}</button>`:''}</dl></div></div>`;
+ $('#lbs').innerHTML=`<div><div class="pz"><div class="pzc${ph?' ph':''}">${view}</div><dl class="pzi"><h3>${esc(p.first+' '+p.last)}</h3>${row('team',p.team)}${row('number','#'+p.num)}${row('position',p.pos)}${row('format',p.fmt)}${(p.credit?`<div><dt>photo</dt><dd><a href="${esc(p.credit.src)}" target="_blank" rel="noopener">${esc(p.credit.au)}</a>, <a href="${esc(p.credit.lu)}" target="_blank" rel="noopener">${esc(p.credit.lic)}</a>, via Wikimedia Commons (cropped)</dd></div>`:row('photo',c?'Getty Images':'coming soon'))}${c?`<button class="pzt" data-pzt>${ph?'view poster':'view photo'}</button>`:''}</dl></div></div>`;
  if(ph)gieLoad(c);
  $('#lbc').textContent=`poster ${pad(lbI+1)} / ${pad(lbL.length)} — ${p.first} ${p.last}, ${p.team.toLowerCase()}`;$('#lb').setAttribute('aria-label','Poster viewer');
  requestAnimationFrame(()=>requestAnimationFrame(()=>$('#lbs>div').classList.add('show')))};
