@@ -8,7 +8,7 @@
 <link rel="artifact-thumbnail" href="og.png">
 <meta name="description" content="Derek — data science student at UBC, varsity rugby player and builder of sports apps, models and data projects.">
 <meta property="og:title" content="Derek — sports, data, design"><meta property="og:description" content="Data science student at UBC building toward a career in sports analytics.">
-<meta property="og:image" content="https://derek1267.github.io/og.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://derek1267.github.io/Website/og.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <style>
 /* VOICE: playful-confident, lowercase, a personal almanac that moves.
    IDEA: a sports broadcast package crossed with an indie magazine — stacked intro (byjustin), ticker, box-score numerals.
@@ -336,7 +336,7 @@ details>div{padding:0 0 18px;color:var(--mute);animation:dd .6s var(--e)}
 .lead{aspect-ratio:16/9;display:grid;overflow:hidden;border:1px solid var(--rule);border-radius:6px}
 .card .pw{border-radius:6px;border:0}.card .pw .bn{transition:none}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.rl{border-top:1px solid var(--ink)}.rr{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:16px;align-items:center;height:58px;border-bottom:1px solid var(--rule);font-size:16.5px;text-decoration:none}
+.rl{border-top:1px solid var(--ink);container-type:inline-size}.rr{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:16px;align-items:center;height:58px;border-bottom:1px solid var(--rule);font-size:16.5px;text-decoration:none}
 a.rr:hover{color:var(--pur)}.rr .num{text-align:right;color:var(--pur);font-size:13px}
 @media(max-width:600px){.rr{height:76px}}
 .xp{border-top:1px solid var(--ink);padding:18px 0 6px;margin-bottom:18px}.xh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px}
@@ -402,7 +402,7 @@ a.rr:hover{color:var(--pur)}.rr .num{text-align:right;color:var(--pur);font-size
 .ds-h h2{grid-column:1/span 7;font-size:clamp(64px,10vw,150px);line-height:.85}.ds-h p{grid-column:9/span 4;margin:0;color:var(--mute)}
 .ds-logos .ds-h p{color:rgba(244,241,236,.7)}
 @media(max-width:860px){.ds-h h2,.ds-h p{grid-column:1/-1}}
-.ds-logos{background:var(--purf);color:#f4f1ec;padding:clamp(56px,8vw,120px) 0}
+.ds-logos{background:var(--purf);color:#f4f1ec;padding:clamp(40px,6vw,88px) 0}.fold .ds-logos>.wrap{max-width:none;padding:0 clamp(18px,3vw,40px)}
 .lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
 .lcard{display:flex;flex-direction:column;gap:10px;perspective:900px;outline:none}
 .lin{aspect-ratio:1;position:relative;transform-style:preserve-3d;transition:transform .9s var(--e)}
@@ -521,15 +521,27 @@ footer .big{font:clamp(64px,13vw,190px)/.85 Jaro,sans-serif;text-decoration:none
 footer .big span{color:var(--gold)}
 footer .row2{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;margin-top:clamp(48px,7vw,96px);font-size:14px;color:#9f99a9;border-top:1px solid rgba(244,241,236,.15);padding-top:20px}
 footer .row2 a{text-decoration:none}footer .row2 a:hover{color:#f4f1ec}
+.rl.aw .rr>span:first-child{white-space:nowrap;font-size:clamp(12px,calc((100cqi - 88px)/34),16.5px)}
+@media(max-width:600px){.rl.aw .rr>span:first-child{white-space:normal;font-size:13px}}
+footer{min-height:calc(100svh - 64px);display:flex;flex-direction:column}footer>.wrap{flex:1;display:flex;flex-direction:column;width:100%}footer .row2{margin-top:0!important}footer .cta{margin:auto 0;padding:32px 0}
+.fold{margin-top:clamp(28px,4vw,48px)}.fold:first-child{margin-top:0}
+.ftab{display:flex;align-items:center;gap:14px;height:52px;padding:0 22px;border:0;border-radius:12px 12px 0 0;background:var(--purf);color:#f4f1ec;font:400 24px/1 Jaro,sans-serif;cursor:pointer;width:300px}
+.ftab .num{font-size:13px;color:var(--gold)}.ftab .cnt{margin-left:auto;font:13px var(--tf),sans-serif;color:rgba(244,241,236,.6);white-space:nowrap}.ftab i{font-style:normal;width:16px;text-align:center;transition:transform .4s var(--e)}
+.fold.open .ftab i{transform:rotate(45deg)}
+.fbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--e);border-top:3px solid var(--purf)}.fold.open .fbody{grid-template-rows:1fr}.fbody>div{min-height:0;overflow:hidden}
+.fold.soon .ftab{background:none;border:1px dashed var(--rule);border-bottom:0;color:var(--mute);cursor:default}.fold.soon .ftab .num{color:var(--mute)}.fold.soon .fbody{border-top:1px dashed var(--rule)}
+.fmore{display:flex;align-items:center;justify-content:center;height:72px;margin:clamp(24px,3vw,40px) 0 0;border:1px dashed var(--rule);border-radius:10px;color:var(--mute);font-size:14px}.ds-logos .fmore{border-color:rgba(244,241,236,.25);color:rgba(244,241,236,.6)}
+.fin{padding:clamp(32px,4vw,56px) 0 8px}
+@media(max-width:600px){.ftab{width:100%}}
 </style>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="bar"><span id="lbc" class="num"></span><button id="lbx">close</button></div>
   <div class="stage" id="lbs"></div>
   <div class="nav"><button id="lbp">← prev</button><button id="lbn">next →</button></div>
 </div>
-<footer><div class="wrap">
-  <div class="label" style="color:#9f99a9;margin-bottom:12px">got a stat, a project or a game worth shooting?</div>
-  <a class="big" href="#contact" data-c="big" data-cl="say hi">let’s talk <span>sports.</span></a>
+<footer id="foot"><div class="wrap">
+  <div class="cta"><div class="label" style="color:#9f99a9;margin-bottom:12px">got a stat, a project or a game worth shooting?</div>
+  <a class="big" href="#contact" data-c="big" data-cl="say hi">let’s talk <span>sports.</span></a></div>
   <div class="row2"><span>© <span id="yr"></span> derek — sports, data, design &amp; everything in between</span>
   <span><a href="#contact">DerekLee1267@gmail.com</a> · <a href="#resume">resume</a> · <a href="https://www.linkedin.com/in/derek-neng-lee/">linkedin</a> · <a href="https://github.com/Derek1267">github</a> · <a href="#home" id="totop">back to top ↑</a></span></div>
 </div></footer>
@@ -551,7 +563,7 @@ const SITE={
   resumePdf:'resume.pdf',
   github:'https://github.com/Derek1267',
   intro:'Data science student, rugby player and builder of small sports things.',
-  bio:['I’ve been the underdog for most of my life. Nothing I have was handed to me — I’ve worked for all of it, on farms, in restaurant kitchens, in the classroom, and on the rugby pitch as an undersized player. That work took me to the top of Canadian university rugby: in 2024–25, my UBC Okanagan Heat team won gold at the Prairie University Men’s Rugby Championship, earned the program’s first-ever trip to nationals, and finished 6th in the country.',
+  bio:['Nothing I have was handed to me — I’ve worked for all of it, on farms, in restaurant kitchens, in the classroom, and on the rugby pitch as an undersized player. That work took me to the top of Canadian university rugby: in 2024–25, my UBC Okanagan Heat team won gold at the Prairie University Men’s Rugby Championship, earned the program’s first-ever trip to nationals, and finished 6th in the country.',
        'I didn’t get here on my own. A lot of people helped me along the way, so giving back isn’t optional for me. I’ve coached Special Olympics athletes and young rugby players, and mentored kids through Big Brothers Big Sisters, trying to be for others what so many people were for me.',
        'Now I’m studying data science at UBC and building toward a career in sports analytics: player evaluation, performance modelling, game strategy, and how teams and leagues use data to make better decisions. Playing and coaching taught me to see the game from the field and the bench. Data is how I explore it now.'],
   team:'UBC Okanagan Heat',
@@ -674,7 +686,7 @@ const WORK=[
   summary:'A rec-league manager for beer-league and intramural teams.',
   intro:'Schedules, scores, standings, availability and basic stats for beer-league teams — built because the usual tools are tedious. Six sports, with rugby headcounts that track front row and locks, and a captain mode that’s deliberately hard for pranksters to reach.',
   facts:[['Sports','Hockey, rugby + 4 more'],['Stack','Supabase'],['Reminders','Email only']]},
- {id:'rookie-season',rs:['ROOKIE','SEASON'],tagl:'New to sports? Find the team that fits you.',img:'shots/rookie-season.jpg',live:'https://derek1267.github.io/Rookie-Season/',title:'Rookie Season',kind:'website',year:'2026',status:'Launched',tags:['beginners','launched'],repo:'https://github.com/Derek1267/Rookie-Season',
+ {id:'rookie-season',rs:['ROOKIE','SEASON'],tagl:'New to sports? Find the team that fits you.',img:'shots/rookie-season.jpg',live:'https://derek1267.github.io/Rookie-Season/',title:'Rookie Season',kind:'team chooser',year:'2026',status:'Launched',tags:['beginners','launched'],repo:'https://github.com/Derek1267/Rookie-Season',
   summary:'A beginner’s guide to sports, launched publicly on 20 November 2026.',
   intro:'Most sports sites assume you already know the game. Rookie Season is for people who don’t: answer a few questions about yourself, with no sports words, and it analyzes team stats, history and location to suggest the teams that fit you — then explains how the sport works. Tester feedback pushed it simpler: the desktop interface stayed, and mobile became a landing page followed by a pick-a-sport home. Launched publicly on 20 November 2026.',
   facts:[['Launched','20 Nov 2026'],['Audience','Sports beginners'],['Mobile','Pick-a-sport home']]},
@@ -729,7 +741,7 @@ function home(){
  </div></div></section>
  <section class="wrap band"><div class="sec-h"><h2 data-r="s">${split('the short version')}</h2><p data-r><a class="more" href="#resume" data-mag data-c="link">full resume <span>→</span></a></p></div><div class="nums">${NUMS().map(([n,l,suf,from],i)=>`<div data-r style="--d:${i}"><b data-count="${n}" data-suf="${suf||''}" data-from="${from||0}">${from||(suf?'0'+suf:'00')}</b><span>${esc(l)}</span></div>`).join('')}</div></section>
  <section class="pitch" id="pitch"><div class="pimg" id="pimg"><img src="photos/tackle.jpg" alt="Derek carrying the ball into contact" loading="lazy"></div>
-  <div class="wrap ptxt"><div class="pqs" data-r id="pqs">${QUOTES.map((q,i)=>`<blockquote class="pq${i?'':' on'}">“${esc(q.t)}”<cite>— ${esc(q.by)}</cite></blockquote>`).join('')}</div><h2 data-r="s">${split('undersized.')}<br>${split('underdog.')}<br><span class="g">${split('6th in canada.')}</span></h2>
+  <div class="wrap ptxt"><div class="pqs" data-r id="pqs">${QUOTES.map((q,i)=>`<blockquote class="pq${i?'':' on'}">“${esc(q.t)}”<cite>— ${esc(q.by)}</cite></blockquote>`).join('')}</div><h2 data-r="s">${split('undersized.')}<br>${split('relentless.')}<br><span class="g">${split('6th in canada.')}</span></h2>
   <p data-r style="--d:3">${esc(SITE.team)} · Prairie champions, then 6th at CUMRC nationals, 2024–25</p><p data-r style="--d:4;margin-top:22px"><a class="more lt" href="#about" data-mag data-c="link">my story <span>→</span></a></p></div></section>
  <section class="wrap band"><div class="sec-h"><h2 data-r="s">${split('selected work')}</h2><p data-r><a class="more" href="#projects" data-mag data-c="link">all projects <span>→</span></a></p></div>
   <div class="cards">${SITE.selected.map(id=>ALL.find(p=>p.id===id)).filter(Boolean).map(card).join('')}</div></section>`;
@@ -760,7 +772,7 @@ function about(){
   <aside data-r><div class="pt">${plate('Portrait of Derek','',SITE.portrait,'50% 30%')}</div>
    <dl><dt>Based in</dt><dd>${esc(SITE.location)}</dd><dt>Studying</dt><dd>B.Sc. Data Science, UBC</dd><dt>Played</dt><dd>Rugby — ${esc(SITE.team)}</dd><dt>Clubs</dt><dd>Data Science, AI, BizTech, BOLT</dd><dt>Elsewhere</dt><dd><a href="#resume">Resume</a> · <a href="${SITE.linkedin}">LinkedIn</a> · <a href="${SITE.github}">GitHub</a></dd></dl></aside>
   <div class="body">
-   <h2 data-r="s">${split('the underdog')}</h2><p data-r>${lk(SITE.bio[0])}</p>
+   <h2 data-r="s">${split('the long way')}</h2><p data-r>${lk(SITE.bio[0])}</p>
    ${QUOTES.map(q=>`<blockquote class="aq" data-r>“${esc(q.t)}”<cite>— ${esc(q.by)}</cite></blockquote>`).join('')}
    <div class="stats"><div data-r><span class="label">Prairie championship</span><b>Gold</b></div><div data-r style="--d:1"><span class="label">CUMRC nationals</span><b data-count="6" data-suf="th">0th</b></div><div data-r style="--d:2"><span class="label">Season</span><b>24–25</b></div></div>
    <div class="duo"><div data-r>${plate('Derek in UBCO Heat kit','','photos/heat-1.jpg','50% 20%')}</div><div data-r style="--d:2">${plate('Derek kicking','','photos/kick-c.jpg','50% 50%')}</div></div>
@@ -778,7 +790,7 @@ function about(){
    <details data-r><summary data-c="link">completed courses (${DONE.length})</summary><div>${crs(DONE)}</div></details>
   </div></div></div>`}
 function resume(){
- const rr=l=>`<div class="rl" data-r>${l.map(([t,w])=>`<div class="rr"><span>${esc(t)}</span><span class="num">${esc(w)}</span></div>`).join('')}</div>`;
+ const rr=l=>`<div class="rl aw" data-r>${l.map(([t,w])=>`<div class="rr"><span>${esc(t)}</span><span class="num">${esc(w)}</span></div>`).join('')}</div>`;
  const xp=(h,org,where,when,body)=>`<div class="xp" data-r><div class="xh"><div><h3>${esc(h)}</h3><p>${esc(org)} · ${esc(where)}</p></div><span class="num">${esc(when)}</span></div>${body}</div>`;
  const ul=a=>`<ul>${a.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
  const lad=l=>`<div class="lad">${l.map(([t,w],i)=>`<div class="st${i===l.length-1?' on':''}"><span class="num">${esc(w)}</span><b>${esc(t)}</b></div>`).join('')}</div>`;
@@ -888,20 +900,26 @@ function design(){
  const gfx=[...WORK,...DATA].filter(p=>p.img).sort((a,b)=>!!a.blogo-!!b.blogo);
  return `<div class="wrap"><div class="page-h"><h1 data-r="s">${split('design')}</h1><p data-r style="--d:3">Logos, posters and graphics — the visual side of everything I build.</p>
   <div class="btns" data-r style="--d:4">${['logos','posters','graphics'].map(c=>`<a class="more" href="#design" data-jump="ds-${c}" data-c="link">${c} <span>↓</span></a>`).join('')}</div></div></div>
- <section class="ds-logos" id="ds-logos"><div class="wrap">
+ <div class="wrap band" style="padding-top:0">
+  <section class="fold open" id="ds-logos"><button class="ftab" data-fold aria-expanded="true"><span class="num">01</span>logos<span class="cnt">${LG.length+1} marks</span><i>+</i></button>
+  <div class="fbody"><div><div class="ds-logos"><div class="wrap">
   <div class="ds-h"><h2 data-r="s">${split('logos')}</h2><p data-r>One family: a dark purple tile, one purple, one gold accent. Hover a mark to flip it.</p></div>
   <div class="lgrid">${LG.map(([id,n,d],i)=>`<div class="lcard" data-r style="--d:${i%4}" tabindex="0"><div class="lin"><div class="lf">${LOGO[id]}</div><div class="lb"><b>${esc(n.toLowerCase())}</b><span>${esc(d)}</span><div class="sw"><i style="background:#1E1036"></i><i style="background:#7B3FE4"></i><i style="background:#F5B400"></i></div></div></div><span class="lname">${esc(n)}</span></div>`).join('')}
    <div class="lcard" data-r style="--d:3" tabindex="0"><div class="lin"><div class="lf"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1e1036"/><rect x="10" y="42" width="9" height="9" rx="2" fill="#f5b400"/><path d="M22 51h7l5.5-19h-7z" fill="#7b3fe4" opacity=".6"/><path d="M33 51h8.5l11-38H44z" fill="#7b3fe4"/></svg></div><div class="lb"><b>./derek</b><span>dot-slash meets a rising chart</span><div class="sw"><i style="background:#1E1036"></i><i style="background:#7B3FE4"></i><i style="background:#F5B400"></i></div></div></div><span class="lname">This site</span></div></div>
   <div class="pal" data-r>${[['#1E1036','tile'],['#7B3FE4','mark'],['#F5B400','accent'],['#F4F1EC','paper']].map(([h,l])=>`<div style="--c:${h}"><i></i><span class="num">${h}</span><span>${l}</span></div>`).join('')}</div>
- </div></section>
- <section class="wrap band" id="ds-posters">
+<div class="fmore num">more coming soon</div></div></div></div></div></section>
+  <section class="fold open" id="ds-posters"><button class="ftab" data-fold aria-expanded="true"><span class="num">02</span>posters<span class="cnt">${POST.length} cards</span><i>+</i></button>
+  <div class="fbody"><div><div class="fin">
   <div class="ds-h"><h2 data-r="s">${split('posters')}</h2><p data-r>Five player cards, five formats, across the teams I follow.</p></div>
   <div class="wall">${POST.map((p,i)=>`<div class="pin" data-r data-pi="${i}" tabindex="0" role="button" aria-label="Inspect ${esc(p.first+' '+p.last)} poster" data-c="big" data-cl="inspect" style="--d:${i};--r:${[-3,2,-1.5,3,-2][i]}deg"><i class="tape"></i>${poster(p)}<div class="pcap"><b>${esc(p.first+' '+p.last)}</b><span>${esc(p.fmt)}</span></div></div>`).join('')}</div>
- </section>
- <section class="wrap band" id="ds-graphics" style="padding-top:0">
+<div class="fmore num">more coming soon</div></div></div></div></section>
+  <section class="fold open" id="ds-graphics"><button class="ftab" data-fold aria-expanded="true"><span class="num">03</span>graphics<span class="cnt">${gfx.length} graphics</span><i>+</i></button>
+  <div class="fbody"><div><div class="fin">
   <div class="ds-h"><h2 data-r="s">${split('graphics')}</h2><p data-r>Project banners and site graphics. Click one to open the project.</p></div>
   <div class="bento">${gfx.map((p,i)=>`<a class="bt${i===0?' big':''}" href="#${p.id}" data-r style="--d:${i%3}" data-c="big" data-cl="open">${shot(p)}</a>`).join('')}</div>
- </section>`}
+<div class="fmore num">more coming soon</div></div></div></div></section>
+  <section class="fold soon"><div class="ftab"><span class="num">04</span>next<span class="cnt">coming soon</span></div><div class="fbody"></div></section>
+ </div>`}
 function logoTile(){
  const ids=['pick-six','shootaround','headcount','rookie-season','commissioner','called-it','ticketscout'];
  return `<div class="plate" style="background:#1E1036;border:0;padding:16px;align-content:center"><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%">${ids.map((id,i)=>`<div class="lg" style="aspect-ratio:1;animation:pop .8s var(--e) ${i*90}ms both">${LOGO[id]}</div>`).join('')}<div class="lg" style="aspect-ratio:1;background:#7B3FE4;border-radius:22%;display:grid;place-items:center;font:clamp(18px,2.2vw,30px)/1 Jaro,sans-serif;color:#f4f1ec;animation:pop .8s var(--e) 630ms both">./</div></div></div><style>@keyframes pop{from{transform:scale(.4);opacity:0}}.lg svg{width:100%;height:100%;display:block}</style>`}
@@ -984,7 +1002,7 @@ if(!RM&&window.Lenis){lenis=new Lenis({lerp:.09,wheelMultiplier:1});const raf=t=
 let lastY=0,vel=0;const hdr=$('#hdr'),prog=$('#prog');
 const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
  prog.style.transform=`scaleX(${h>0?y/h:0})`;
- vel=y-lastY;hdr.classList.toggle('hide',vel>4&&y>240);if(vel<-2)hdr.classList.remove('hide');lastY=y;
+ vel=y-lastY;const ft=document.getElementById('foot'),fv=ft&&ft.getBoundingClientRect().top<innerHeight*.6;hdr.classList.toggle('hide',vel>4&&y>240&&!fv);if(fv)hdr.classList.remove('hide');if(vel<-2)hdr.classList.remove('hide');lastY=y;
  const mq=$('#mq');if(mq&&mq.getAnimations){const a=mq.getAnimations()[0];if(a)a.playbackRate=1+Math.min(5,Math.abs(vel)*.18)}
  $('#pball').style.transform=`translateX(${(h>0?y/h:0)*(innerWidth-18)}px) rotate(${y*.6}deg)`;
  const sl=$$('.sl');sl.forEach((el,i)=>{const r=el.getBoundingClientRect(),nx=sl[i+1],k=nx?1-Math.min(1,Math.max(0,nx.getBoundingClientRect().top/innerHeight)):0,e=Math.min(1,Math.max(0,1-r.top/innerHeight));el.style.setProperty('--dim',(k*.7).toFixed(3));el.style.setProperty('--z',(1.14-.14*e).toFixed(4));if(el.classList.contains('ch')&&r.top<=innerHeight*.5)$$('#rail button').forEach(b=>b.classList.toggle('on',b.dataset.go===el.id))});const rl=$('#rail');if(rl){const im=$('#imm').getBoundingClientRect();rl.classList.toggle('show',im.top<innerHeight*.4&&im.bottom>innerHeight*.6)}
@@ -1018,8 +1036,8 @@ function render(h){
  if(h==='about')board();
  if(h==='home'){
   const tick=()=>{const c=$('#clock');if(c)c.textContent=new Date().toLocaleTimeString('en-CA',{hour:'2-digit',minute:'2-digit',timeZone:'America/Vancouver'})};tick();clockT=setInterval(tick,15000);
-  {let hi=0;const hs=()=>$$('#hrole span');let qi=0,tk=0;boardT=setInterval(()=>{const l=hs();if(!l.length)return;l[hi].classList.remove('on');hi=(hi+1)%l.length;l[hi].classList.add('on');
-},1700)}
+  {let hi=0;const hs=()=>$$('#hrole span');const go=()=>{if(boardT)clearInterval(boardT);hi=0;hs().forEach((x,i)=>x.classList.toggle('on',!i));boardT=setInterval(()=>{const l=hs();if(!l.length)return;l[hi].classList.remove('on');hi=(hi+1)%l.length;l[hi].classList.add('on')},1700)};
+   window.__ldDone?go():(window.__ldGo=go)}
   let ri=0;rotT=setInterval(()=>{const sp=$$('#rot span');if(!sp.length)return;const o=sp[ri];ri=(ri+1)%sp.length;o.className='off';sp[ri].className='on';setTimeout(()=>{if(o.className==='off')o.className=''},800)},2000)}
  $$('[data-chart]').forEach(el=>chart(el,el.dataset.chart));
  if(h==='photography')onScroll();
@@ -1049,8 +1067,9 @@ const lbShow=()=>{if(lbK==='po')return lbPoster();$('#lb').setAttribute('aria-la
 const lbStep=d=>{lbI=(lbI+d+lbL.length)%lbL.length;lbShow()};
 const lbClose=()=>{$('#lb').classList.remove('on');lenis&&lenis.start()};
 document.addEventListener('click',e=>{
+ const fdb=e.target.closest('[data-fold]');if(fdb){const f=fdb.closest('.fold'),o=f.classList.toggle('open');fdb.setAttribute('aria-expanded',o);return}
  const jm=e.target.closest('[data-jump]');
- if(jm){e.preventDefault();const t=document.getElementById(jm.dataset.jump),y=t.getBoundingClientRect().top+scrollY-80;lenis?lenis.scrollTo(y):scrollTo({top:y,behavior:'smooth'});return}
+ if(jm){e.preventDefault();const t=document.getElementById(jm.dataset.jump);if(t.classList.contains('fold')&&!t.classList.contains('open')){t.classList.add('open');t.querySelector('[data-fold]').setAttribute('aria-expanded',true)}const y=t.getBoundingClientRect().top+scrollY-80;lenis?lenis.scrollTo(y):scrollTo({top:y,behavior:'smooth'});return}
  const fb=e.target.closest('[data-f]');if(fb){document.documentElement.style.setProperty('--tf','"'+fb.dataset.f+'"');$$('#fsw button').forEach(b=>b.classList.toggle('on',b===fb));try{localStorage.setItem('tf',fb.dataset.f)}catch(_){};return}
  const lb=e.target.closest('[data-lab]');if(lb){lab(lb.dataset.lab);return}
  const tb=e.target.closest('[data-team]');if(tb){lab(0,tb.dataset.team);return}
@@ -1070,9 +1089,10 @@ addEventListener('keydown',e=>{const pf=e.target.closest&&e.target.closest('.pin
 /* ---------- first load: counter loader, then reveal ---------- */
 render(location.hash.slice(1)||'home');
 const ld=$('#loader'),ldn=$('#ld');
-if(RM){ld.remove();enhance()}else{
+window.__ldDone=0;const ldEnd=()=>{window.__ldDone=1;const g=window.__ldGo;window.__ldGo=0;g&&g()};
+if(RM){ld.remove();enhance();ldEnd()}else{
  const t0=performance.now(),lf=$('#ldf'),lb=$('#ldb'),ll=$('#ldl');const f=t=>{const k=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-k,3),v=Math.round(100*e);ldn.textContent=v;lf.style.width=v+'%';lb.style.left=v+'%';lb.style.transform=`rotate(${e*720}deg)`;ll.textContent=v<35?'warming up':v<100?'on the attack':'try!';
-  if(k<1)requestAnimationFrame(f);else{ld.classList.add('go');setTimeout(enhance,350);setTimeout(()=>ld.remove(),1100)}};requestAnimationFrame(f)}
+  if(k<1)requestAnimationFrame(f);else{ld.classList.add('go');setTimeout(enhance,350);setTimeout(()=>{ld.remove()},1100);setTimeout(ldEnd,700)}};requestAnimationFrame(f)}
 }
 </script>
 </body>
