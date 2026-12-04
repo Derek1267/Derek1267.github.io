@@ -467,7 +467,7 @@ a.rr:hover{color:var(--pur)}.rr .num{text-align:right;color:var(--pur);font-size
 #lb .pzc{width:min(440px,calc((100vh - 200px)*.75),86vw);flex:none}#lb .pzc .pcard{box-shadow:0 30px 80px rgba(0,0,0,.5)}
 #lb .pzi{width:min(300px,100%);margin:0;display:grid;gap:14px}#lb .pzi h3{margin:0;font:400 clamp(32px,4vw,48px)/1 Jaro,sans-serif;color:#f4f1ec}
 #lb .pzi div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);font-size:15px}
-#lb .pzi dt{color:rgba(244,241,236,.55);font-size:13px}#lb .pzi dd{margin:0}
+#lb .pzi dt{color:rgba(244,241,236,.55);font-size:13px}#lb .pzi dd{margin:0}#lb .pzc.ph{width:min(560px,86vw)}#lb .gwrap{width:100%;display:grid;place-items:center}#lb .pzi .pzt{width:150px;margin-top:6px}
 @media(max-width:760px){#lb .pz{flex-direction:column;gap:16px}#lb .pzc{width:min(68vw,calc((100vh - 400px)*.75))}#lb .pzi{width:min(340px,100%);gap:8px}#lb .pzi h3{font-size:28px}#lb .pzi div{padding-top:8px}}
 @media(max-width:1000px){.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,20px)}
@@ -539,6 +539,17 @@ footer{min-height:calc(100svh - 64px);display:flex;flex-direction:column}footer>
   <div class="stage" id="lbs"></div>
   <div class="nav"><button id="lbp">← prev</button><button id="lbn">next →</button></div>
 </div>
+<!-- ===================== GETTY EMBEDS =====================
+  Paste each player's full Getty embed code (the whole <a ...> ... </script> block,
+  exactly as Getty gives it) between that player's two template tags.
+  Leave a pair empty and that poster simply shows no photo.
+  The photo appears when someone opens a poster and clicks "view photo".
+========================================================== -->
+<template id="getty-murray"></template>
+<template id="getty-hoglander"></template>
+<template id="getty-surtain"></template>
+<template id="getty-clement"></template>
+<template id="getty-blackmon"></template>
 <footer id="foot"><div class="wrap">
   <div class="cta"><div class="label" style="color:#9f99a9;margin-bottom:12px">got a stat, a project or a game worth shooting?</div>
   <a class="big" href="#contact" data-c="big" data-cl="say hi">let’s talk <span>sports.</span></a></div>
@@ -878,11 +889,11 @@ function photography(){
  <section class="imm" id="imm">${html.join('')}</section>
  <nav class="rail" id="rail" aria-label="Photo chapters">${CHAP.map(c=>`<button data-go="ch-${c}" aria-label="${esc(c)}"><span class="num">${esc(c)}</span></button>`).join('')}</nav>`}
 const POST=[
- {k:'nug',first:'Jamal',last:'Murray',num:'27',pos:'point guard',team:'Denver Nuggets',fmt:'modern hardwood',photo:''},
- {k:'van',first:'Nils',last:'Höglander',num:'21',pos:'left wing',team:'Vancouver Canucks',fmt:'throwback arch',photo:''},
- {k:'den',first:'Pat',last:'Surtain II',num:'2',pos:'cornerback',team:'Denver Broncos',fmt:'type poster',photo:''},
- {k:'tor',first:'Ernie',last:'Clement',num:'22',pos:'third base',team:'Toronto Blue Jays',fmt:"'80s cardboard",photo:''},
- {k:'wfc',first:'Tristan',last:'Blackmon',num:'33',pos:'defender',team:'Vancouver Whitecaps FC',fmt:'matchday programme',photo:''}
+ {k:'nug',g:'murray',first:'Jamal',last:'Murray',num:'27',pos:'point guard',team:'Denver Nuggets',fmt:'modern hardwood',photo:''},
+ {k:'van',g:'hoglander',first:'Nils',last:'Höglander',num:'21',pos:'left wing',team:'Vancouver Canucks',fmt:'throwback arch',photo:''},
+ {k:'den',g:'surtain',first:'Pat',last:'Surtain II',num:'2',pos:'cornerback',team:'Denver Broncos',fmt:'type poster',photo:''},
+ {k:'tor',g:'clement',first:'Ernie',last:'Clement',num:'22',pos:'third base',team:'Toronto Blue Jays',fmt:"'80s cardboard",photo:''},
+ {k:'wfc',g:'blackmon',first:'Tristan',last:'Blackmon',num:'33',pos:'defender',team:'Vancouver Whitecaps FC',fmt:'matchday programme',photo:''}
 ];
 function poster(p){
  const cam='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
@@ -1059,12 +1070,19 @@ $('#totop').onclick=e=>{e.preventDefault();lenis?lenis.scrollTo(0):scrollTo({top
 
 /* ---------- photos, lightbox, copy ---------- */
 let lbL=[],lbI=0,lbK='ph';
-const lbPoster=()=>{const p=POST[lbL[lbI]],row=(k,v)=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
- $('#lbs').innerHTML=`<div><div class="pz"><div class="pzc">${poster(p)}</div><dl class="pzi"><h3>${esc(p.first+' '+p.last)}</h3>${row('team',p.team)}${row('number','#'+p.num)}${row('position',p.pos)}${row('format',p.fmt)}${row('photo',p.photo?'my own shot':'coming soon')}</dl></div></div>`;
+const GETTY=k=>{const t=document.getElementById('getty-'+k),h=t?t.innerHTML:'',g=n=>(h.match(new RegExp('\\b'+n+":'([^']+)'"))||[])[1];
+ const c={id:g('id'),sig:g('sig'),w:g('w'),h:g('h'),items:g('items')};return c.id&&c.sig&&/^[\w-]+$/.test(c.id)&&/^\d+$/.test(c.items||'')?c:null};
+let gieJs=false,lbPh=false;
+const gieLoad=c=>{window.gie=window.gie||function(f){(gie.q=gie.q||[]).push(f)};gie(function(){gie.widgets.load({id:c.id,sig:c.sig,w:c.w,h:c.h,items:c.items,caption:true,tld:'com',is360:false})});
+ if(!gieJs){gieJs=true;const sc=document.createElement('script');sc.src='https://embed-cdn.gettyimages.com/widgets.js';sc.async=true;document.body.appendChild(sc)}};
+const lbPoster=()=>{const p=POST[lbL[lbI]],c=GETTY(p.g),ph=lbPh&&c,row=(k,v)=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
+ const view=ph?`<div class="gwrap"><a id="${c.id}" class="gie-single" href="https://www.gettyimages.com/detail/${c.items}" target="_blank" rel="noopener" style="color:#a7a7a7;text-decoration:none;font-weight:normal!important;border:none;display:inline-block">Embed from Getty Images</a></div>`:poster(p);
+ $('#lbs').innerHTML=`<div><div class="pz"><div class="pzc${ph?' ph':''}">${view}</div><dl class="pzi"><h3>${esc(p.first+' '+p.last)}</h3>${row('team',p.team)}${row('number','#'+p.num)}${row('position',p.pos)}${row('format',p.fmt)}${row('photo',c?'Getty Images':p.photo?'my own shot':'coming soon')}${c?`<button class="pzt" data-pzt>${ph?'view poster':'view photo'}</button>`:''}</dl></div></div>`;
+ if(ph)gieLoad(c);
  $('#lbc').textContent=`poster ${pad(lbI+1)} / ${pad(lbL.length)} — ${p.first} ${p.last}, ${p.team.toLowerCase()}`;$('#lb').setAttribute('aria-label','Poster viewer');
  requestAnimationFrame(()=>requestAnimationFrame(()=>$('#lbs>div').classList.add('show')))};
 const lbShow=()=>{if(lbK==='po')return lbPoster();$('#lb').setAttribute('aria-label','Photo viewer');const p=PHOTOS[lbL[lbI]];$('#lbs').innerHTML=`<div>${p.src?`<img class="lbi" src="${esc(p.src)}" alt="${esc(p.title)}">`:plate(p.title,p.cat)}</div>`;$('#lbc').textContent=`${pad(lbI+1)} / ${pad(lbL.length)} — ${p.title}, ${p.cat}`;requestAnimationFrame(()=>requestAnimationFrame(()=>$('#lbs>div').classList.add('show')))};
-const lbStep=d=>{lbI=(lbI+d+lbL.length)%lbL.length;lbShow()};
+const lbStep=d=>{lbPh=false;lbI=(lbI+d+lbL.length)%lbL.length;lbShow()};
 const lbClose=()=>{$('#lb').classList.remove('on');lenis&&lenis.start()};
 document.addEventListener('click',e=>{
  const fdb=e.target.closest('[data-fold]');if(fdb){const f=fdb.closest('.fold'),o=f.classList.toggle('open');fdb.setAttribute('aria-expanded',o);return}
@@ -1079,10 +1097,11 @@ document.addEventListener('click',e=>{
  if(b){$$('.filters button').forEach(x=>x.classList.toggle('on',x===b));drawArchive(b.dataset.cat);return}
  const it=e.target.closest('.ph-it');
  const pn=e.target.closest('.pin[data-pi]');
- if(pn){lbK='po';lbL=POST.map((_,i)=>i);lbI=+pn.dataset.pi;$('#lb').classList.add('on');lbShow();lenis&&lenis.stop();$('#lbx').focus();return}
+ if(pn){lbK='po';lbPh=false;lbL=POST.map((_,i)=>i);lbI=+pn.dataset.pi;$('#lb').classList.add('on');lbShow();lenis&&lenis.stop();$('#lbx').focus();return}
  if(it){lbK='ph';lbL=$$('.ph-it').map(x=>+x.dataset.i);lbI=lbL.indexOf(+it.dataset.i);$('#lb').classList.add('on');lbShow();lenis&&lenis.stop();$('#lbx').focus();return}
  if(e.target.id==='cpy'){navigator.clipboard?.writeText(SITE.email).then(()=>e.target.textContent='copied ✓',()=>e.target.textContent='select it')}
 });
+$('#lbs').addEventListener('click',e=>{if(e.target.closest('[data-pzt]')){lbPh=!lbPh;lbShow();$('#lbs [data-pzt]')?.focus()}});
 $('#lbx').onclick=lbClose;$('#lbp').onclick=()=>lbStep(-1);$('#lbn').onclick=()=>lbStep(1);
 addEventListener('keydown',e=>{const pf=e.target.closest&&e.target.closest('.pin[data-pi]');if(pf&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pf.click();return}if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbStep(1);if(e.key==='ArrowLeft')lbStep(-1)});
 
