@@ -419,55 +419,33 @@ a.rr:hover{color:var(--pur)}.rr .num{text-align:right;color:var(--pur);font-size
 .pal div{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;height:56px;font-size:14px}
 .pal i{width:20px;height:20px;border-radius:6px;background:var(--c);border:1px solid rgba(244,241,236,.35)}.pal span:last-child{color:rgba(244,241,236,.6);padding-right:12px}
 @media(max-width:760px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pal{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.wall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,3vw,40px);padding:24px 0;background:radial-gradient(var(--rule) 1px,transparent 1.5px) 0 0/22px 22px}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:920px;margin-inline:auto;gap:clamp(16px,3vw,40px);row-gap:48px;padding:24px 20px;background:radial-gradient(var(--rule) 1px,transparent 1.5px) 0 0/22px 22px}
 .pin{position:relative;transform:rotate(var(--r));transition:transform .6s var(--e)}.pin.in{transform:rotate(var(--r))}
 .pin:hover{transform:rotate(0) translateY(-8px) scale(1.02)}
-.tape{position:absolute;top:-12px;left:50%;width:70px;height:24px;margin-left:-35px;background:rgba(245,180,0,.55);transform:rotate(-4deg);z-index:2}
+.tape{position:absolute;top:-17px;left:50%;width:70px;height:24px;margin-left:-35px;background:rgba(245,180,0,.55);transform:rotate(-4deg);z-index:2}
 .pcard{position:relative;aspect-ratio:3/4;overflow:hidden;container-type:inline-size;box-shadow:0 18px 40px rgba(30,16,54,.22);color:#fff;isolation:isolate}
-.pcap{display:grid;gap:2px;margin-top:12px;font-size:13px;line-height:1.3;color:var(--mute)}.pcap b,.pcap span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pcap b{color:var(--ink);font-weight:500}
-.slot{position:absolute;display:grid;place-items:center;align-content:center;gap:1.5cqw;overflow:hidden;font:400 3.6cqw/1 "Departure Mono",monospace;text-transform:lowercase}
-.slot svg{width:9cqw;height:9cqw;opacity:.8}.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.jn{font-family:"Jersey 10",Jaro,sans-serif;line-height:.8}
-/* nuggets — modern hardwood */
-.nug{background:#0E2240}.nug .big{position:absolute;right:-6cqw;top:-10cqw;font-size:112cqw;color:#FEC524;opacity:.09;z-index:-1}
-.nug .hd{position:absolute;left:7cqw;top:5.5cqw;font:400 3.8cqw/1 "Departure Mono",monospace;color:#FEC524;letter-spacing:.04em}
-.nug .slot{left:7cqw;top:13cqw;width:86cqw;height:68cqw;border:.5cqw dashed rgba(254,197,36,.55);border-radius:1.5cqw;background:rgba(5,15,32,.55);color:#FEC524}
-.nug .nm{position:absolute;left:7cqw;bottom:9cqw}.nug .ps{font-size:4.4cqw;color:#FEC524}.nug .fn{font:400 7cqw/1 "Midnight Letters",sans-serif}
-.nug .ln{font:400 17cqw/.9 Jaro,sans-serif;letter-spacing:.01em}.nug .no{position:absolute;right:7cqw;bottom:22cqw;font-size:20cqw;color:#FEC524}
-.nug .bars{position:absolute;left:0;right:0;bottom:0;height:4.4cqw;background:linear-gradient(#FEC524 0 30%,#8B2131 30%)}
-/* canucks — throwback arch */
-.van{background:#00205B}.van::before{content:"";position:absolute;left:-20%;right:-20%;bottom:31cqw;height:18cqw;background:#00843D;transform:rotate(-12deg);z-index:-1}
-.van .slot{right:7cqw;top:8cqw;width:62cqw;height:84cqw;border-radius:31cqw 31cqw 3cqw 3cqw;border:1cqw solid #fff;background:#0B3A7E;color:#fff}
-.van .vn{position:absolute;left:5cqw;bottom:7cqw;writing-mode:vertical-rl;transform:rotate(180deg);font:400 15.5cqw/1 Jaro,sans-serif;white-space:nowrap}
-.van .badge{position:absolute;left:21cqw;top:76cqw;width:24cqw;height:24cqw;border-radius:50%;background:#fff;color:#00205B;display:grid;place-items:center;font-size:15cqw;box-shadow:0 0 0 1.2cqw #00843D}
-.van .meta{position:absolute;right:7cqw;bottom:6cqw;text-align:right;font:400 4cqw/1.25 "Midnight Letters",sans-serif}.van .meta b{display:block;font-size:6.4cqw}
-/* broncos — type poster */
-.den{background:#FB4F14;color:#002244}.den .two{position:absolute;left:-5cqw;bottom:-20cqw;font-size:150cqw;color:#002244}
-.den .tn{position:absolute;left:7cqw;top:7cqw;font:400 11.5cqw/.92 Jaro,sans-serif}
-.den .pill{position:absolute;right:7cqw;top:7.5cqw;padding:1.6cqw 3cqw;border-radius:9cqw;background:#002244;color:#FB4F14;font:400 4.4cqw/1 "Departure Mono",monospace}
-.den .slot{right:7cqw;top:40cqw;width:46cqw;height:46cqw;border-radius:50%;border:1cqw solid #002244;background:#FF7A45;color:#002244}
-.den .foot{position:absolute;left:46cqw;right:7cqw;bottom:6cqw;border-top:.6cqw solid #002244;padding-top:2cqw;text-align:right;font:400 4cqw/1.3 "Midnight Letters",sans-serif}
-/* whitecaps — matchday programme */
-.wfc{background:#fff;color:#00245E}.wfc::before{content:"";position:absolute;left:0;right:0;top:0;height:64cqw;background:#00245E;z-index:-1}
-.wfc .slot{left:7cqw;top:7cqw;width:58cqw;height:74cqw;border-radius:2cqw;background:#1B3A73;color:#fff;box-shadow:2.4cqw 2.4cqw 0 #9DC2EA}
-.wfc .no{position:absolute;right:5cqw;top:8cqw;font-size:30cqw;color:transparent;-webkit-text-stroke:.7cqw #9DC2EA}
-.wfc .ps{position:absolute;right:7cqw;top:36cqw;font:400 3.8cqw/1 "Departure Mono",monospace;color:#9DC2EA}
-.wfc .nm{position:absolute;left:7cqw;bottom:15cqw}.wfc .fn{font:400 6.4cqw/1 "Midnight Letters",sans-serif}.wfc .ln{font:400 15cqw/.9 Jaro,sans-serif}
-.wfc .tl{position:absolute;left:7cqw;right:7cqw;bottom:6cqw;border-top:.6cqw solid #9DC2EA;padding-top:2cqw;font:400 3.6cqw/1 "Departure Mono",monospace}
-/* blue jays — '80s cardboard */
-.tor{background:#134A8E;color:#fff}.tor .in{position:absolute;inset:5.5cqw;border:1.6cqw solid #fff;border-radius:4cqw;background:#1D2D5C}
-.tor .slot{left:4cqw;right:4cqw;top:4cqw;height:78cqw;border-radius:2cqw;background:#2A5FA8;color:#fff}
-.tor .pos{position:absolute;left:2cqw;top:2cqw;width:15cqw;height:15cqw;border-radius:50%;background:#E8291C;color:#fff;display:grid;place-items:center;font:400 6cqw/1 Jaro,sans-serif;box-shadow:0 0 0 1cqw #fff}
-.tor .tm{position:absolute;right:6cqw;top:7cqw;padding:1.2cqw 2.4cqw;background:#E8291C;color:#fff;font:400 3.6cqw/1 "Departure Mono",monospace;border-radius:1cqw}
-.tor .rib{position:absolute;left:-3cqw;right:30cqw;bottom:13cqw;padding:2.4cqw 4cqw;background:#E8291C;color:#fff;transform:skewX(-10deg);box-shadow:1.2cqw 1.2cqw 0 #fff}
-.tor .rib span{display:block;transform:skewX(10deg);font:italic 600 8.4cqw/1 "Midnight Letters",sans-serif;white-space:nowrap}
-.tor .no{position:absolute;right:12cqw;bottom:12cqw;font-size:17cqw;color:#fff}
+.pcap{display:grid;gap:2px;margin-top:12px;font-size:13px;line-height:1.3;color:var(--mute)}.pcap b,.pcap span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pcap small{font-size:12px;line-height:1.35;opacity:.85}.pcap b{color:var(--ink);font-weight:500}
+.pcard>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.tfs{display:grid;gap:12px;margin-top:8px}
+.tfs>.tfold{margin-top:0}.tfold>.ftab{width:100%;height:72px;background:var(--bg);color:var(--tx);border-radius:12px 12px 0 0;gap:16px;padding:0 20px 0 22px;position:relative;overflow:hidden;text-align:left}
+.tfold>.ftab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--ac)}
+.tfold>.ftab b{font:400 26px/1 Jaro,sans-serif;min-width:150px;white-space:nowrap}
+.tfold>.ftab .tl{font:12px var(--tf),monospace;opacity:.8;white-space:nowrap}
+.tfold>.ftab .tth{display:flex;gap:6px;margin-left:auto}.tth img{width:33px;height:44px;object-fit:cover;border-radius:3px;box-shadow:0 2px 8px rgba(0,0,0,.35);transform:rotate(-4deg);transition:transform .5s var(--e)}
+.tfold>.ftab:hover .tth img{transform:rotate(0) translateY(-3px)}
+.tfold>.ftab .cnt{margin-left:0;color:var(--tx);opacity:.7;min-width:72px;text-align:right}
+.tfold>.fbody{border-top:0}.tfold>.fbody .wall{max-width:none;margin:0;border:1px solid var(--rule);border-top:0;border-radius:0 0 12px 12px}
+.pslot{aspect-ratio:3/4;border:1.5px dashed var(--rule);border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--mute);font-size:13px;align-self:start}
+a.team{text-decoration:none;cursor:pointer}a.team:hover{transform:translateY(-4px)}a.team:hover i{height:14px}
+.lcard.img .lf{background:#f4f1ec}.lcard.img .lf img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:760px){.tfold>.ftab .tl{display:none}.tfold>.ftab b{min-width:0;font-size:22px}}
+@media(max-width:420px){.tfold>.ftab .tth{display:none}.tfold>.ftab .cnt{margin-left:auto}}
 .pin{cursor:zoom-in;outline:none}.pin:focus-visible .pcard{outline:3px solid var(--pur);outline-offset:4px}
 #lb .pz{display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,56px);width:100%;height:100%}
 #lb .pzc{width:min(440px,calc((100vh - 200px)*.75),86vw);flex:none}#lb .pzc .pcard{box-shadow:0 30px 80px rgba(0,0,0,.5)}
 #lb .pzi{width:min(300px,100%);margin:0;display:grid;gap:14px}#lb .pzi h3{margin:0;font:400 clamp(32px,4vw,48px)/1 Jaro,sans-serif;color:#f4f1ec}
 #lb .pzi div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);font-size:15px}
-#lb .pzi dt{color:rgba(244,241,236,.55);font-size:13px}#lb .pzi dd{margin:0}
+#lb .pzi dt{color:rgba(244,241,236,.55);font-size:13px}#lb .pzi dd{margin:0}#lb .pzi dd a{color:inherit;text-decoration:underline;text-underline-offset:3px}#lb .pzc.ph{width:min(560px,86vw)}#lb .gwrap{width:100%;display:grid;place-items:center}#lb .pzi .pzt{width:150px;margin-top:6px}
 @media(max-width:760px){#lb .pz{flex-direction:column;gap:16px}#lb .pzc{width:min(68vw,calc((100vh - 400px)*.75))}#lb .pzi{width:min(340px,100%);gap:8px}#lb .pzi h3{font-size:28px}#lb .pzi div{padding-top:8px}}
 @media(max-width:1000px){.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,20px)}
@@ -527,8 +505,8 @@ footer{min-height:calc(100svh - 64px);display:flex;flex-direction:column}footer>
 .fold{margin-top:clamp(28px,4vw,48px)}.fold:first-child{margin-top:0}
 .ftab{display:flex;align-items:center;gap:14px;height:52px;padding:0 22px;border:0;border-radius:12px 12px 0 0;background:var(--purf);color:#f4f1ec;font:400 24px/1 Jaro,sans-serif;cursor:pointer;width:300px}
 .ftab .num{font-size:13px;color:var(--gold)}.ftab .cnt{margin-left:auto;font:13px var(--tf),sans-serif;color:rgba(244,241,236,.6);white-space:nowrap}.ftab i{font-style:normal;width:16px;text-align:center;transition:transform .4s var(--e)}
-.fold.open .ftab i{transform:rotate(45deg)}
-.fbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--e);border-top:3px solid var(--purf)}.fold.open .fbody{grid-template-rows:1fr}.fbody>div{min-height:0;overflow:hidden}
+.fold.open>.ftab i{transform:rotate(45deg)}
+.fbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--e);border-top:3px solid var(--purf)}.fold.open>.fbody{grid-template-rows:1fr}.fbody>div{min-height:0;overflow:hidden}
 .fold.soon .ftab{background:none;border:1px dashed var(--rule);border-bottom:0;color:var(--mute);cursor:default}.fold.soon .ftab .num{color:var(--mute)}.fold.soon .fbody{border-top:1px dashed var(--rule)}
 .fmore{display:flex;align-items:center;justify-content:center;height:72px;margin:clamp(24px,3vw,40px) 0 0;border:1px dashed var(--rule);border-radius:10px;color:var(--mute);font-size:14px}.ds-logos .fmore{border-color:rgba(244,241,236,.25);color:rgba(244,241,236,.6)}
 .fin{padding:clamp(32px,4vw,56px) 0 8px}
@@ -539,6 +517,20 @@ footer{min-height:calc(100svh - 64px);display:flex;flex-direction:column}footer>
   <div class="stage" id="lbs"></div>
   <div class="nav"><button id="lbp">← prev</button><button id="lbn">next →</button></div>
 </div>
+<!-- ===================== GETTY EMBEDS =====================
+  Paste each player's full Getty embed code (the whole <a ...> ... </script> block,
+  exactly as Getty gives it) between that player's two template tags.
+  Leave a pair empty and that poster simply shows no photo.
+  The photo appears when someone opens a poster and clicks "view photo".
+========================================================== -->
+<template id="getty-murray"><a id='x82-T43cSzViUr8qKdUGkw' class='gie-single' href='https://www.gettyimages.com/detail/918037578' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'x82-T43cSzViUr8qKdUGkw',sig:'DqXjtoxqmtoBhkAKw2d0YuWVVKm-Qc4PS7_K6TTW14U=',w:'396px',h:'594px',items:'918037578',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script></template>
+<template id="getty-hoglander"><a id='nwHu2Z3HSH9QQZrq3bmdeA' class='gie-single' href='https://www.gettyimages.com/detail/2269433252' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'nwHu2Z3HSH9QQZrq3bmdeA',sig:'Y33oBm0rDSe6Kaz43FqdOCFDMTDtQ4GGSccfx7bJdaY=',w:'594px',h:'419px',items:'2269433252',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script></template>
+<template id="getty-surtain"><a id='FFgPvLtFRBNP0TX5aiTpzA' class='gie-single' href='https://www.gettyimages.com/detail/2303055085' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'FFgPvLtFRBNP0TX5aiTpzA',sig:'kcDLas_WebiH67F0sVh0gXCKZ7JM_WMGD4Jxrpm6haY=',w:'594px',h:'396px',items:'2303055085',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script></template>
+<template id="getty-clement"><a id='WW92iFCjQqdpl6-G40mfSg' class='gie-single' href='https://www.gettyimages.com/detail/2278129944' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'WW92iFCjQqdpl6-G40mfSg',sig:'iVi4A9IolwnUB5k3qsHlmETCRkpI1AqdTKnmnlI0l6o=',w:'500px',h:'594px',items:'2278129944',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script></template>
+<template id="getty-blackmon"><a id='7lsFLPrTTwNmGqTOpAk7Nw' class='gie-single' href='https://www.gettyimages.com/detail/2291507056' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'7lsFLPrTTwNmGqTOpAk7Nw',sig:'o9Hv8gFsTsTwKnxD25JVbwLokSHkL09W0BYtgY4vYNM=',w:'440px',h:'594px',items:'2291507056',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script></template>
+<template id="getty-harvey"></template>
+<template id="getty-barrett"></template>
+<template id="getty-vandeven"></template>
 <footer id="foot"><div class="wrap">
   <div class="cta"><div class="label" style="color:#9f99a9;margin-bottom:12px">got a stat, a project or a game worth shooting?</div>
   <a class="big" href="#contact" data-c="big" data-cl="say hi">let’s talk <span>sports.</span></a></div>
@@ -701,7 +693,7 @@ const PHOTOS=[];
 const CHAP=['nature','sports','city','people'];
 const DESIGN=[
  {title:'Logo system',kind:'identity',note:'Seven project marks on one dark purple tile, one purple, one gold accent each.',logos:true},
- {title:'Posters',kind:'posters',note:'Five player cards: Murray, Höglander, Surtain II, Clement, Blackmon.'},
+ {title:'Posters',kind:'posters',note:'Six player cards: Murray, Höglander, Surtain II, Clement, Blackmon, Harvey.'},
  {title:'Type studies',kind:'typography',note:'PLACEHOLDER — lettering, numerals, scoreboards.'},
  {title:'Sports graphics',kind:'graphics',note:'PLACEHOLDER — game-day graphics and stat cards.'},
  {title:'Layouts',kind:'editorial',note:'PLACEHOLDER — spreads and page experiments.'},
@@ -779,7 +771,7 @@ function about(){
    <h2 data-r="s">${split('giving back')}</h2><p data-r>${esc(SITE.bio[1])}</p>
    <div class="rl" data-r>${CV.give.map(([t,w])=>`<div class="rr"><span>${esc(t)}</span><span class="num">${esc(w)}</span></div>`).join('')}</div>
    <h2 data-r="s">${split('teams i ride with')}</h2>
-   <div class="teams">${TEAMS.map(([n,f,bg,ac,tx],i)=>`<div class="team" data-r style="--d:${i%4};--bg:${bg};--ac:${ac};--tx:${tx}"><b>${esc(n.toLowerCase())}</b><span class="tl">${f.split(' · ').map(esc).join('<br>')}</span><i></i></div>`).join('')}</div>
+   <div class="teams">${TEAMS.map(([n,f,bg,ac,tx],i)=>`<a class="team" href="#design" data-jump="ds-team-${tslug(n)}" data-c="link" aria-label="${esc(n)} posters" data-r style="--d:${i%4};--bg:${bg};--ac:${ac};--tx:${tx}"><b>${esc(n.toLowerCase())}</b><span class="tl">${f.split(' · ').map(esc).join('<br>')}</span><i></i></a>`).join('')}</div>
    <h2 data-r="s">${split('what i’m doing now')}</h2><p data-r>${esc(SITE.bio[2])}</p>
    <h3 class="sub" data-r style="margin-top:32px">Most relevant courses — hover a code</h3>
    <div data-r>${boardHTML()}</div>
@@ -878,41 +870,39 @@ function photography(){
  <section class="imm" id="imm">${html.join('')}</section>
  <nav class="rail" id="rail" aria-label="Photo chapters">${CHAP.map(c=>`<button data-go="ch-${c}" aria-label="${esc(c)}"><span class="num">${esc(c)}</span></button>`).join('')}</nav>`}
 const POST=[
- {k:'nug',first:'Jamal',last:'Murray',num:'27',pos:'point guard',team:'Denver Nuggets',fmt:'modern hardwood',photo:''},
- {k:'van',first:'Nils',last:'Höglander',num:'21',pos:'left wing',team:'Vancouver Canucks',fmt:'throwback arch',photo:''},
- {k:'den',first:'Pat',last:'Surtain II',num:'2',pos:'cornerback',team:'Denver Broncos',fmt:'type poster',photo:''},
- {k:'tor',first:'Ernie',last:'Clement',num:'22',pos:'third base',team:'Toronto Blue Jays',fmt:"'80s cardboard",photo:''},
- {k:'wfc',first:'Tristan',last:'Blackmon',num:'33',pos:'defender',team:'Vancouver Whitecaps FC',fmt:'matchday programme',photo:''}
+ {t:'Canucks',g:'hoglander',first:'Nils',last:'Höglander',num:'21',pos:'left wing',team:'Vancouver Canucks',fmt:'throwback arch'},
+ {t:'Whitecaps',g:'blackmon',first:'Tristan',last:'Blackmon',num:'33',pos:'defender',team:'Vancouver Whitecaps FC',fmt:'matchday programme'},
+ {t:'Goldeneyes',g:'harvey',first:'Caroline',last:'Harvey',num:'4',pos:'defender',team:'Vancouver Goldeneyes',fmt:'field guide'},
+ {t:'Blue Jays',g:'clement',first:'Ernie',last:'Clement',num:'22',pos:'third base',team:'Toronto Blue Jays',fmt:"'80s cardboard"},
+ {t:'Nuggets',g:'murray',first:'Jamal',last:'Murray',num:'27',pos:'point guard',team:'Denver Nuggets',fmt:'modern hardwood'},
+ {t:'Broncos',g:'surtain',first:'Pat',last:'Surtain II',num:'2',pos:'cornerback',team:'Denver Broncos',fmt:'type poster'},
+ {t:'Spurs',g:'vandeven',first:'Micky',last:'van de Ven',num:'37',pos:'defender',team:'Tottenham Hotspur',fmt:'speed lines'},
+ {t:'Hurricanes',g:'barrett',first:'Beauden',last:'Barrett',num:'10',pos:'first five-eighth',team:'Hurricanes',fmt:'eye of the storm'}
 ];
+const tslug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 function poster(p){
- const cam='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
- const slot=`<div class="slot">${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.first+' '+p.last)}" loading="lazy">`:cam+'<span>coming soon</span>'}</div>`;
- const F=esc(p.first),L=esc(p.last),N=esc(p.num),P=esc(p.pos),T=esc(p.team);
- const lbl=`aria-label="${F} ${L}, number ${N}, ${P}, ${T}"`;
- if(p.k==='nug')return `<div class="pcard nug" role="img" ${lbl}><span class="big jn">${N}</span><span class="hd">${T.toLowerCase()}</span>${slot}<div class="nm"><div class="ps">${P}</div><div class="fn">${F.toLowerCase()}</div><div class="ln">${L.toUpperCase()}</div></div><span class="no jn">#${N}</span><i class="bars"></i></div>`;
- if(p.k==='van')return `<div class="pcard van" role="img" ${lbl}>${slot}<span class="vn">${L.toUpperCase()}</span><span class="badge jn">${N}</span><div class="meta"><b>${F.toLowerCase()}</b>${P}<br>${T.toLowerCase()}</div></div>`;
- if(p.k==='den')return `<div class="pcard den" role="img" ${lbl}><span class="two jn">${N}</span><div class="tn">${F.toUpperCase()}<br>${L.toUpperCase()}</div><span class="pill">cb</span>${slot}<div class="foot">${T.toLowerCase()}<br>${P}</div></div>`;
- if(p.k==='wfc')return `<div class="pcard wfc" role="img" ${lbl}>${slot}<span class="no jn">${N}</span><span class="ps">${P}</span><div class="nm"><div class="fn">${F.toLowerCase()}</div><div class="ln">${L.toUpperCase()}</div></div><div class="tl">${T.toLowerCase()}</div></div>`;
- return `<div class="pcard tor" role="img" ${lbl}><div class="in">${slot}<span class="tm">${T.toLowerCase()}</span></div><span class="pos">3B</span><div class="rib"><span>${F} ${L}</span></div><span class="no jn">${N}</span></div>`;
+ return `<div class="pcard" role="img" aria-label="${esc(p.first+' '+p.last)}, number ${esc(p.num)}, ${esc(p.pos)}, ${esc(p.team)}"><img src="posters/${esc(p.g)}.webp" alt="" width="1200" height="1600" loading="lazy" decoding="async"></div>`;
 }
 function design(){
  const LG=[['pick-six','Pick Six','bracket + six'],['shootaround','Shootaround','five balls, one path'],['headcount','Headcount','tally marks, struck through'],['rookie-season','Rookie Season','four sports, one ball'],['commissioner','Commissioner','the draft board'],['called-it','Called It','crystal ball, trending up'],['ticketscout','TicketScout','a ticket under the glass']];
+ const XLOGO=[['logos/rams-sweets.png',"Ram's Sweets",'a candy-pink wordmark',['#FFC1CC','#E8141B','#FFFFFF']],['logos/love-and-dreams.webp','Love and Dreams','record cover, Vancouver',['#3A4A3A','#D9452B','#F4F1EC']]];
  const gfx=[...WORK,...DATA].filter(p=>p.img).sort((a,b)=>!!a.blogo-!!b.blogo);
  return `<div class="wrap"><div class="page-h"><h1 data-r="s">${split('design')}</h1><p data-r style="--d:3">Logos, posters and graphics — the visual side of everything I build.</p>
   <div class="btns" data-r style="--d:4">${['logos','posters','graphics'].map(c=>`<a class="more" href="#design" data-jump="ds-${c}" data-c="link">${c} <span>↓</span></a>`).join('')}</div></div></div>
  <div class="wrap band" style="padding-top:0">
-  <section class="fold open" id="ds-logos"><button class="ftab" data-fold aria-expanded="true"><span class="num">01</span>logos<span class="cnt">${LG.length+1} marks</span><i>+</i></button>
+  <section class="fold open" id="ds-logos"><button class="ftab" data-fold aria-expanded="true"><span class="num">01</span>logos<span class="cnt">${LG.length+1+XLOGO.length} marks</span><i>+</i></button>
   <div class="fbody"><div><div class="ds-logos"><div class="wrap">
-  <div class="ds-h"><h2 data-r="s">${split('logos')}</h2><p data-r>One family: a dark purple tile, one purple, one gold accent. Hover a mark to flip it.</p></div>
+  <div class="ds-h"><h2 data-r="s">${split('logos')}</h2><p data-r>Project marks share one family: a dark purple tile, one purple, one gold accent. The last two are one-offs. Hover a mark to flip it.</p></div>
   <div class="lgrid">${LG.map(([id,n,d],i)=>`<div class="lcard" data-r style="--d:${i%4}" tabindex="0"><div class="lin"><div class="lf">${LOGO[id]}</div><div class="lb"><b>${esc(n.toLowerCase())}</b><span>${esc(d)}</span><div class="sw"><i style="background:#1E1036"></i><i style="background:#7B3FE4"></i><i style="background:#F5B400"></i></div></div></div><span class="lname">${esc(n)}</span></div>`).join('')}
-   <div class="lcard" data-r style="--d:3" tabindex="0"><div class="lin"><div class="lf"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1e1036"/><rect x="10" y="42" width="9" height="9" rx="2" fill="#f5b400"/><path d="M22 51h7l5.5-19h-7z" fill="#7b3fe4" opacity=".6"/><path d="M33 51h8.5l11-38H44z" fill="#7b3fe4"/></svg></div><div class="lb"><b>./derek</b><span>dot-slash meets a rising chart</span><div class="sw"><i style="background:#1E1036"></i><i style="background:#7B3FE4"></i><i style="background:#F5B400"></i></div></div></div><span class="lname">This site</span></div></div>
+   <div class="lcard" data-r style="--d:3" tabindex="0"><div class="lin"><div class="lf"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1e1036"/><rect x="10" y="42" width="9" height="9" rx="2" fill="#f5b400"/><path d="M22 51h7l5.5-19h-7z" fill="#7b3fe4" opacity=".6"/><path d="M33 51h8.5l11-38H44z" fill="#7b3fe4"/></svg></div><div class="lb"><b>./derek</b><span>dot-slash meets a rising chart</span><div class="sw"><i style="background:#1E1036"></i><i style="background:#7B3FE4"></i><i style="background:#F5B400"></i></div></div></div><span class="lname">This site</span></div>
+   ${XLOGO.map(([src,n,d,sw],i)=>`<div class="lcard img" data-r style="--d:${i%4}" tabindex="0"><div class="lin"><div class="lf"><img src="${src}" alt="${esc(n)} logo" loading="lazy" decoding="async"></div><div class="lb"><b>${esc(n.toLowerCase())}</b><span>${esc(d)}</span><div class="sw">${sw.map(c=>`<i style="background:${c}"></i>`).join('')}</div></div></div><span class="lname">${esc(n)}</span></div>`).join('')}</div>
   <div class="pal" data-r>${[['#1E1036','tile'],['#7B3FE4','mark'],['#F5B400','accent'],['#F4F1EC','paper']].map(([h,l])=>`<div style="--c:${h}"><i></i><span class="num">${h}</span><span>${l}</span></div>`).join('')}</div>
 <div class="fmore num">more coming soon</div></div></div></div></div></section>
-  <section class="fold open" id="ds-posters"><button class="ftab" data-fold aria-expanded="true"><span class="num">02</span>posters<span class="cnt">${POST.length} cards</span><i>+</i></button>
+  <section class="fold open" id="ds-posters"><button class="ftab" data-fold aria-expanded="true"><span class="num">02</span>posters<span class="cnt">${POST.length} cards · ${TEAMS.length} teams</span><i>+</i></button>
   <div class="fbody"><div><div class="fin">
-  <div class="ds-h"><h2 data-r="s">${split('posters')}</h2><p data-r>Five player cards, five formats, across the teams I follow.</p></div>
-  <div class="wall">${POST.map((p,i)=>`<div class="pin" data-r data-pi="${i}" tabindex="0" role="button" aria-label="Inspect ${esc(p.first+' '+p.last)} poster" data-c="big" data-cl="inspect" style="--d:${i};--r:${[-3,2,-1.5,3,-2][i]}deg"><i class="tape"></i>${poster(p)}<div class="pcap"><b>${esc(p.first+' '+p.last)}</b><span>${esc(p.fmt)}</span></div></div>`).join('')}</div>
-<div class="fmore num">more coming soon</div></div></div></div></section>
+  <div class="ds-h"><h2 data-r="s">${split('posters')}</h2><p data-r>Player cards, one folder per team. Open a team to see its posters.</p></div>
+  <div class="tfs">${TEAMS.map(([n,f,bg,ac,tx],ti)=>{const ps=POST.map((p,i)=>[p,i]).filter(([p])=>p.t===n);return `<section class="fold tfold" id="ds-team-${tslug(n)}" data-r style="--d:${ti%4};--bg:${bg};--ac:${ac};--tx:${tx}"><button class="ftab" data-fold aria-expanded="false"><b>${esc(n.toLowerCase())}</b><span class="tl">${esc(f)}</span><span class="tth">${ps.map(([p])=>`<img src="posters/${esc(p.g)}.webp" alt="" loading="lazy" decoding="async">`).join('')}</span><span class="cnt">${ps.length} poster${ps.length===1?'':'s'}</span><i>+</i></button>
+  <div class="fbody"><div><div class="wall">${ps.map(([p,i],j)=>`<div class="pin" data-r data-pi="${i}" tabindex="0" role="button" aria-label="Inspect ${esc(p.first+' '+p.last)} poster" data-c="big" data-cl="inspect" style="--d:${j};--r:${[-3,2,-1.5,3,-2,1.5][(i+j)%6]}deg"><i class="tape"></i>${poster(p)}<div class="pcap"><b>${esc(p.first+' '+p.last)}</b><span>${esc(p.fmt)}</span></div></div>`).join('')}<div class="pslot num">next ${esc(n.toLowerCase())} poster</div></div></div></div></section>`}).join('')}</div></div></div></div></section>
   <section class="fold open" id="ds-graphics"><button class="ftab" data-fold aria-expanded="true"><span class="num">03</span>graphics<span class="cnt">${gfx.length} graphics</span><i>+</i></button>
   <div class="fbody"><div><div class="fin">
   <div class="ds-h"><h2 data-r="s">${split('graphics')}</h2><p data-r>Project banners and site graphics. Click one to open the project.</p></div>
@@ -1046,30 +1036,41 @@ function render(h){
  return d?d.title:w?w.title:(NAV.find(n=>n[0]===h)||['','contact'])[1];
 }
 const label=h=>{const p=ALL.find(x=>x.id===h);return p?p.title.toLowerCase():(NAV.find(n=>n[0]===h)||[0,h==='contact'?'say hello':'home'])[1]};
-let busy=false;
+let busy=false,pendJump=null;
+function jumpTo(id){const t=document.getElementById(id);if(!t)return;
+ for(let f=t.closest('.fold');f;f=f.parentElement.closest('.fold'))if(!f.classList.contains('open')){f.classList.add('open');f.querySelector(':scope>[data-fold]').setAttribute('aria-expanded',true)}
+ setTimeout(()=>{const y=t.getBoundingClientRect().top+scrollY-80;lenis?lenis.scrollTo(y):scrollTo({top:y,behavior:RM?'auto':'smooth'})},pendJump===false?0:80)}
+const flushJump=()=>{if(pendJump){const id=pendJump;pendJump=null;setTimeout(()=>jumpTo(id),RM?0:350)}};
 function route(){
  const h=location.hash.slice(1)||'home';
- if(RM){render(h);enhance();return}
+ if(RM){render(h);enhance();flushJump();return}
  if(busy)return;busy=true;const wp=$('#wipe');$('#wl').textContent=label(h);
  wp.className='in';
- setTimeout(()=>{render(h);wp.className='out';setTimeout(enhance,250);setTimeout(()=>{wp.style.transition='none';wp.className='';void wp.offsetWidth;wp.style.transition='';busy=false;if((location.hash.slice(1)||'home')!==h)route()},720)},560);
+ setTimeout(()=>{render(h);wp.className='out';setTimeout(()=>{enhance();flushJump()},250);setTimeout(()=>{wp.style.transition='none';wp.className='';void wp.offsetWidth;wp.style.transition='';busy=false;if((location.hash.slice(1)||'home')!==h)route()},720)},560);
 }
 addEventListener('hashchange',route);
 $('#totop').onclick=e=>{e.preventDefault();lenis?lenis.scrollTo(0):scrollTo({top:0,behavior:'smooth'})};
 
 /* ---------- photos, lightbox, copy ---------- */
 let lbL=[],lbI=0,lbK='ph';
-const lbPoster=()=>{const p=POST[lbL[lbI]],row=(k,v)=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
- $('#lbs').innerHTML=`<div><div class="pz"><div class="pzc">${poster(p)}</div><dl class="pzi"><h3>${esc(p.first+' '+p.last)}</h3>${row('team',p.team)}${row('number','#'+p.num)}${row('position',p.pos)}${row('format',p.fmt)}${row('photo',p.photo?'my own shot':'coming soon')}</dl></div></div>`;
+const GETTY=k=>{const t=document.getElementById('getty-'+k),h=t?t.innerHTML:'',g=n=>(h.match(new RegExp('\\b'+n+":'([^']+)'"))||[])[1];
+ const c={id:g('id'),sig:g('sig'),w:g('w'),h:g('h'),items:g('items')};return c.id&&c.sig&&/^[\w-]+$/.test(c.id)&&/^\d+$/.test(c.items||'')?c:null};
+let gieJs=false,lbPh=false;
+const gieLoad=c=>{window.gie=window.gie||function(f){(gie.q=gie.q||[]).push(f)};gie(function(){gie.widgets.load({id:c.id,sig:c.sig,w:c.w,h:c.h,items:c.items,caption:true,tld:'com',is360:false})});
+ if(!gieJs){gieJs=true;const sc=document.createElement('script');sc.src='https://embed-cdn.gettyimages.com/widgets.js';sc.async=true;document.body.appendChild(sc)}};
+const lbPoster=()=>{const p=POST[lbL[lbI]],c=GETTY(p.g),ph=lbPh&&c,row=(k,v)=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
+ const view=ph?`<div class="gwrap"><a id="${c.id}" class="gie-single" href="https://www.gettyimages.com/detail/${c.items}" target="_blank" rel="noopener" style="color:#a7a7a7;text-decoration:none;font-weight:normal!important;border:none;display:inline-block">Embed from Getty Images</a></div>`:poster(p);
+ $('#lbs').innerHTML=`<div><div class="pz"><div class="pzc${ph?' ph':''}">${view}</div><dl class="pzi"><h3>${esc(p.first+' '+p.last)}</h3>${row('team',p.team)}${row('number','#'+p.num)}${row('position',p.pos)}${row('format',p.fmt)}${c?row('photo','Getty Images'):''}${c?`<button class="pzt" data-pzt>${ph?'view poster':'view photo'}</button>`:''}</dl></div></div>`;
+ if(ph)gieLoad(c);
  $('#lbc').textContent=`poster ${pad(lbI+1)} / ${pad(lbL.length)} — ${p.first} ${p.last}, ${p.team.toLowerCase()}`;$('#lb').setAttribute('aria-label','Poster viewer');
  requestAnimationFrame(()=>requestAnimationFrame(()=>$('#lbs>div').classList.add('show')))};
 const lbShow=()=>{if(lbK==='po')return lbPoster();$('#lb').setAttribute('aria-label','Photo viewer');const p=PHOTOS[lbL[lbI]];$('#lbs').innerHTML=`<div>${p.src?`<img class="lbi" src="${esc(p.src)}" alt="${esc(p.title)}">`:plate(p.title,p.cat)}</div>`;$('#lbc').textContent=`${pad(lbI+1)} / ${pad(lbL.length)} — ${p.title}, ${p.cat}`;requestAnimationFrame(()=>requestAnimationFrame(()=>$('#lbs>div').classList.add('show')))};
-const lbStep=d=>{lbI=(lbI+d+lbL.length)%lbL.length;lbShow()};
+const lbStep=d=>{lbPh=false;lbI=(lbI+d+lbL.length)%lbL.length;lbShow()};
 const lbClose=()=>{$('#lb').classList.remove('on');lenis&&lenis.start()};
 document.addEventListener('click',e=>{
  const fdb=e.target.closest('[data-fold]');if(fdb){const f=fdb.closest('.fold'),o=f.classList.toggle('open');fdb.setAttribute('aria-expanded',o);return}
  const jm=e.target.closest('[data-jump]');
- if(jm){e.preventDefault();const t=document.getElementById(jm.dataset.jump);if(t.classList.contains('fold')&&!t.classList.contains('open')){t.classList.add('open');t.querySelector('[data-fold]').setAttribute('aria-expanded',true)}const y=t.getBoundingClientRect().top+scrollY-80;lenis?lenis.scrollTo(y):scrollTo({top:y,behavior:'smooth'});return}
+ if(jm){e.preventDefault();const id=jm.dataset.jump;if(document.getElementById(id))jumpTo(id);else{pendJump=id;location.hash=jm.getAttribute('href').slice(1)}return}
  const fb=e.target.closest('[data-f]');if(fb){document.documentElement.style.setProperty('--tf','"'+fb.dataset.f+'"');$$('#fsw button').forEach(b=>b.classList.toggle('on',b===fb));try{localStorage.setItem('tf',fb.dataset.f)}catch(_){};return}
  const lb=e.target.closest('[data-lab]');if(lb){lab(lb.dataset.lab);return}
  const tb=e.target.closest('[data-team]');if(tb){lab(0,tb.dataset.team);return}
@@ -1079,10 +1080,11 @@ document.addEventListener('click',e=>{
  if(b){$$('.filters button').forEach(x=>x.classList.toggle('on',x===b));drawArchive(b.dataset.cat);return}
  const it=e.target.closest('.ph-it');
  const pn=e.target.closest('.pin[data-pi]');
- if(pn){lbK='po';lbL=POST.map((_,i)=>i);lbI=+pn.dataset.pi;$('#lb').classList.add('on');lbShow();lenis&&lenis.stop();$('#lbx').focus();return}
+ if(pn){lbK='po';lbPh=false;lbL=POST.map((_,i)=>i);lbI=+pn.dataset.pi;$('#lb').classList.add('on');lbShow();lenis&&lenis.stop();$('#lbx').focus();return}
  if(it){lbK='ph';lbL=$$('.ph-it').map(x=>+x.dataset.i);lbI=lbL.indexOf(+it.dataset.i);$('#lb').classList.add('on');lbShow();lenis&&lenis.stop();$('#lbx').focus();return}
  if(e.target.id==='cpy'){navigator.clipboard?.writeText(SITE.email).then(()=>e.target.textContent='copied ✓',()=>e.target.textContent='select it')}
 });
+$('#lbs').addEventListener('click',e=>{if(e.target.closest('[data-pzt]')){lbPh=!lbPh;lbShow();$('#lbs [data-pzt]')?.focus()}});
 $('#lbx').onclick=lbClose;$('#lbp').onclick=()=>lbStep(-1);$('#lbn').onclick=()=>lbStep(1);
 addEventListener('keydown',e=>{const pf=e.target.closest&&e.target.closest('.pin[data-pi]');if(pf&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pf.click();return}if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbStep(1);if(e.key==='ArrowLeft')lbStep(-1)});
 
