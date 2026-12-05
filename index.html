@@ -442,6 +442,22 @@ a.team{text-decoration:none;cursor:pointer}a.team:hover{transform:translateY(-4p
 .wall.sw4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;border-top:6px solid var(--bg);border-radius:0 0 12px 12px}
 @media(max-width:1000px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.wall.sw4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.tab b{font-size:18px}.tab{padding:0 12px 6px}}
+.pgroups{display:flex;flex-wrap:wrap;gap:18px 14px}
+.pgroup{display:grid;gap:8px}.pgl{font-size:12px;color:var(--mute)}.pgt{display:flex;gap:8px}
+.ptab{width:176px;height:64px;border-radius:12px 12px 0 0}
+.pbody{margin-top:14px;border-top:6px solid var(--bg);border:1px solid var(--rule);border-top:6px solid var(--bg);border-radius:0 0 12px 12px;padding:18px 20px 8px;background:radial-gradient(var(--rule) 1px,transparent 1.5px) 0 0/22px 22px}
+.psers{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.psers::-webkit-scrollbar{display:none}.pser{flex:none}
+.pser{display:grid;gap:4px;justify-items:start;min-width:150px;height:56px;padding:0 16px;border:1px solid var(--rule);border-radius:10px;background:var(--bg-0,transparent);color:var(--ink);text-align:left;cursor:pointer;align-content:center}
+.pser b{font:400 24px/1 "Jersey 10",sans-serif;white-space:nowrap}.pser span{font-size:12px;color:var(--mute);white-space:nowrap}
+.pser[aria-selected=true]{background:var(--bg);border-color:var(--bg);color:#fff}.pser[aria-selected=true] span{color:rgba(255,255,255,.75)}
+.pser:focus-visible,.pnav:focus-visible,.shelf:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.phead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:20px;min-height:48px}
+.phead b{display:block;font:400 40px/1 "Jersey 10",sans-serif;white-space:nowrap}.phead span{font-size:13px;color:var(--mute)}
+.parr{display:flex;gap:8px}.pnav{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}.pnav:hover{border-color:var(--ink)}
+.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 72px)/4);gap:24px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:30px 6px 20px;scrollbar-width:thin}
+.shelf>*{scroll-snap-align:start}.pghost{align-self:start}.pghost .pslot{width:100%}
+@media(max-width:1000px){.shelf{grid-auto-columns:calc((100% - 24px)/2.3)}}
+@media(max-width:600px){.pgroups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pgroup,.pgt{display:contents}.pgl{display:none}.ptab{width:auto}.shelf{grid-auto-columns:72%}.pbody{padding:16px 12px 4px}.pser{min-width:136px}}
 .pin{cursor:zoom-in;outline:none}.pin:focus-visible .pcard{outline:3px solid var(--pur);outline-offset:4px}
 #lb .pz{display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,56px);width:100%;height:100%}
 #lb .pzc{width:min(440px,calc((100vh - 200px)*.75),86vw);flex:none}#lb .pzc .pcard{box-shadow:0 30px 80px rgba(0,0,0,.5)}
@@ -571,7 +587,7 @@ const SITE={
 };
 /* Coursework — codes and names exactly as listed */
 const TERM=[['MICB 205','Fundamental Data Science in Microbiology and Immunology'],['STAT 305','Introduction to Statistical Inference'],['POLI 380','Quantitative Methods in Political Science'],['CPSC 368','Databases in Data Science'],['DSCI 310','Reproducible and Trustworthy Workflows for Data Science'],['STAT 301','Statistical Modelling for Data Science'],['DSCI 320','Visualization for Data Science'],['CPSC 320','Intermediate Algorithm Design and Analysis'],['STAT 302','Introduction to Probability'],['CPSC 330','Applied Machine Learning']];
-const REL=[['STAT 301','Statistical Modelling for Data Science','Linear and logistic regression in R: building, checking and comparing models for inference and prediction.','simple linear regression, multiple linear regression, logistic regression, poisson regression, prediction uncertainty, model evaluation, nested models, model selection, post inference'],['STAT 305','Introduction to Statistical Inference','Estimators, likelihood, confidence intervals and hypothesis tests — the theory behind the numbers.'],['STAT 302','Introduction to Probability','Random variables, distributions, expectation and limit theorems.','sets, probability, combinations, conditionals, randomness, discrete random variables, continuous random variables, cumulative distribution functions, change of variables, joint distributions, marginal distributions and independence, conditional distributions, expectations, variance and correlation, moment generating functions, conditional expectations, inequalities, convergence in probability'],['CPSC 330','Applied Machine Learning','Training, tuning and evaluating ML models with scikit-learn, from features to cross-validation.'],['CPSC 368','Databases in Data Science','Relational design and SQL for storing, querying and joining data.'],['CPSC 320','Intermediate Algorithm Design and Analysis','Greedy, divide-and-conquer and dynamic programming, plus reductions and complexity.','stable matchings, reductions, asymptotic notation, graphs, greedy algorithms, divide and conquer, dynamic programming, np-completeness'],['DSCI 310','Reproducible and Trustworthy Workflows for Data Science','Git, testing, containers and automated reports so analyses can be rerun and trusted.'],['DSCI 320','Visualization for Data Science','Designing clear, honest charts — perception, encoding and interactive visualization.','abstraction, encoding, exploratory data analysis, task abstraction, multiview, interaction, perception, storytelling, ethical viz'],['MATH 221','Matrix Algebra','Vectors, matrices, linear systems and eigenvalues — the maths under machine learning.'],['MATH 200','Calculus III','Multivariable calculus: partial derivatives, gradients, optimization and multiple integrals.']];
+const REL=[['STAT 301','Statistical Modelling for Data Science','Linear and logistic regression in R: building, checking and comparing models for inference and prediction.','simple linear regression, multiple linear regression, logistic regression, poisson regression, prediction uncertainty, model evaluation, nested models, model selection, post inference'],['STAT 305','Introduction to Statistical Inference','Estimators, likelihood, confidence intervals and hypothesis tests — the theory behind the numbers.','likelihood, maximum likelihood estimation, sampling distributions, method of moments, confidence intervals, hypothesis testing, likelihood ratio tests, bayesian inference'],['STAT 302','Introduction to Probability','Random variables, distributions, expectation and limit theorems.','sets, probability, combinations, conditionals, randomness, discrete random variables, continuous random variables, cumulative distribution functions, change of variables, joint distributions, marginal distributions and independence, conditional distributions, expectations, variance and correlation, moment generating functions, conditional expectations, inequalities, convergence in probability'],['CPSC 330','Applied Machine Learning','Training, tuning and evaluating ML models with scikit-learn, from features to cross-validation.','supervised learning, decision trees, k-nearest neighbours, support vector machines, preprocessing and pipelines, hyperparameter optimization, linear models, ensembles, feature engineering, evaluation metrics, clustering, recommender systems, ethics'],['CPSC 368','Databases in Data Science','Relational design and SQL for storing, querying and joining data.','relational model, entity-relationship modelling, sql, relational algebra, joins and aggregation, normalization, indexing, transactions'],['CPSC 320','Intermediate Algorithm Design and Analysis','Greedy, divide-and-conquer and dynamic programming, plus reductions and complexity.','stable matchings, reductions, asymptotic notation, graphs, greedy algorithms, divide and conquer, dynamic programming, np-completeness'],['DSCI 310','Reproducible and Trustworthy Workflows for Data Science','Git, testing, containers and automated reports so analyses can be rerun and trusted.','git and github, environments, docker containers, testing, writing packages, data pipelines, quarto reports, continuous integration, code review, licensing'],['DSCI 320','Visualization for Data Science','Designing clear, honest charts — perception, encoding and interactive visualization.','abstraction, encoding, exploratory data analysis, task abstraction, multiview, interaction, perception, storytelling, ethical viz'],['MATH 221','Matrix Algebra','Vectors, matrices, linear systems and eigenvalues — the maths under machine learning.','linear systems, row reduction, matrix operations, inverses, determinants, vector spaces, eigenvalues and eigenvectors, diagonalization, orthogonality'],['MATH 200','Calculus III','Multivariable calculus: partial derivatives, gradients, optimization and multiple integrals.','vectors and 3d geometry, partial derivatives, chain rule, gradients and directional derivatives, tangent planes, optimization, lagrange multipliers, double integrals, triple integrals, polar coordinates, cylindrical and spherical coordinates']];
 const DONE=[['CHEM 121','Structure and Bonding in Chemistry'],['CPSC 203','Programming, Problem Solving, and Algorithms'],['DSCI 200','Navigating Data: Acquisition, Exploration and Management'],['DSCI 220','Discrete Mathematics for Data Science'],['DSCI 221','Data Structures for Data Science'],['MATH 200','Calculus III'],['MATH 221','Matrix Algebra'],['PHIL 220','Symbolic Logic'],['SCIE 113','First-Year Seminar in Science'],['SPAN 101','Beginners’ Spanish I'],['STAT 201','Statistical Inference for Data Science'],['COSC 111','Computer Programming I'],['COSC 121','Computer Programming II'],['COSC 122','Computer Fluency'],['COSC 123','Computer Creativity'],['DATA 101','Making Predictions with Data'],['ENGL 150','Introduction to Literary Genre'],['ENGL 153','Readings in Narrative'],['MATH 100','Differential Calculus with Applications to Physical Sciences and Engineering'],['MATH 101','Integral Calculus with Applications to Physical Sciences and Engineering'],['PHYS 111','Introductory Physics for the Physical Sciences I']];
 /* Real numbers only — each one is a fact about your projects */
 /* Highlights — every one is a fact from the resume */
@@ -876,21 +892,68 @@ function photography(){
   <div class="btns" data-r style="--d:4">${CHAP.map(c=>`<button class="more" data-go="ch-${c}" data-c="link">${esc(c)} <span>↓</span></button>`).join('')}</div></div></div>
  <section class="imm" id="imm">${html.join('')}</section>
  <nav class="rail" id="rail" aria-label="Photo chapters">${CHAP.map(c=>`<button data-go="ch-${c}" aria-label="${esc(c)}"><span class="num">${esc(c)}</span></button>`).join('')}</nav>`}
+/* ---------- posters: add a sport, team, series or poster by adding one line below ----------
+ PSPORTS  order of the sport groups on the Design page
+ PTEAMS   one line per team: name (must match TEAMS for its colours) and sport
+ PSERIES  one line per series: id, team, display name, optional note. A series with no posters shows as "coming soon"
+ POST     one line per poster: s = series id, g = image file name in posters/ (posters/<g>.webp) */
+const PSPORTS=['hockey','soccer','basketball','football','baseball','rugby'];
+const PTEAMS=[
+ {t:'Canucks',sport:'hockey'},{t:'Goldeneyes',sport:'hockey'},
+ {t:'Whitecaps',sport:'soccer'},{t:'Spurs',sport:'soccer'},
+ {t:'Nuggets',sport:'basketball'},{t:'Broncos',sport:'football'},
+ {t:'Blue Jays',sport:'baseball'},{t:'Hurricanes',sport:'rugby'}];
+const PSERIES=[
+ {id:'arty-party',t:'Canucks',name:'arty party',note:'the 2023–24 canucks'},
+ {id:'flying-v',t:'Canucks',name:'flying v'},
+ {id:'the-skate',t:'Canucks',name:'the skate'},
+ {id:'west-coast-express',t:'Canucks',name:'west coast express'},
+ {id:'field-guide',t:'Goldeneyes',name:'field guide'},
+ {id:'sea-to-sky',t:'Whitecaps',name:'sea to sky'},
+ {id:'revival',t:'Spurs',name:'revival'},
+ {id:'gold-rush',t:'Nuggets',name:'gold rush'},
+ {id:'mile-high',t:'Broncos',name:'mile high'},
+ {id:'wax-pack',t:'Blue Jays',name:'wax pack'},
+ {id:'eye-of-the-storm',t:'Hurricanes',name:'eye of the storm'}];
 const POST=[
- {t:'Canucks',g:'hoglander',first:'Nils',last:'Höglander',num:'21',pos:'left wing',team:'Vancouver Canucks'},
- {t:'Canucks',g:'karlsson',first:'Linus',last:'Karlsson',num:'94',pos:'center',team:'Vancouver Canucks'},
- {t:'Whitecaps',g:'blackmon',first:'Tristan',last:'Blackmon',num:'33',pos:'defender',team:'Vancouver Whitecaps FC'},
- {t:'Goldeneyes',g:'harvey',first:'Caroline',last:'Harvey',num:'4',pos:'defender',team:'Vancouver Goldeneyes'},
- {t:'Blue Jays',g:'clement',first:'Ernie',last:'Clement',num:'22',pos:'third base',team:'Toronto Blue Jays'},
- {t:'Nuggets',g:'murray',first:'Jamal',last:'Murray',num:'27',pos:'point guard',team:'Denver Nuggets'},
- {t:'Broncos',g:'surtain',first:'Pat',last:'Surtain II',num:'2',pos:'cornerback',team:'Denver Broncos'},
- {t:'Spurs',g:'vandeven',first:'Micky',last:'van de Ven',num:'37',pos:'defender',team:'Tottenham Hotspur'},
- {t:'Spurs',g:'simons',first:'Xavi',last:'Simons',num:'7',pos:'forward',team:'Tottenham Hotspur'},
- {t:'Spurs',g:'grey',first:'Archie',last:'Grey',num:'14',pos:'midfielder',team:'Tottenham Hotspur'},
- {t:'Hurricanes',g:'barrett',first:'Beauden',last:'Barrett',num:'10',pos:'first five-eighth',team:'Hurricanes'}
-];
-const SERIES={'Canucks':'arty party','Whitecaps':'sea to sky','Goldeneyes':'field guide','Blue Jays':'wax pack','Nuggets':'gold rush','Broncos':'mile high','Spurs':'revival','Hurricanes':'eye of the storm'};
+ {s:'arty-party',g:'silovs',first:'Arturs',last:'Silovs',num:'31',pos:'goalie',team:'Vancouver Canucks'},
+ {s:'arty-party',g:'hoglander',first:'Nils',last:'Höglander',num:'21',pos:'left wing',team:'Vancouver Canucks'},
+ {s:'arty-party',g:'karlsson',first:'Linus',last:'Karlsson',num:'94',pos:'center',team:'Vancouver Canucks'},
+ {s:'arty-party',g:'hughes',first:'Quinn',last:'Hughes',num:'43',pos:'defense',team:'Vancouver Canucks'},
+ {s:'arty-party',g:'pettersson',first:'Elias',last:'Pettersson',num:'40',pos:'center',team:'Vancouver Canucks'},
+ {s:'arty-party',g:'boeser',first:'Brock',last:'Boeser',num:'6',pos:'right wing',team:'Vancouver Canucks'},
+ {s:'arty-party',g:'hronek',first:'Filip',last:'Hronek',num:'17',pos:'defense',team:'Vancouver Canucks'},
+ {s:'arty-party',g:'garland',first:'Conor',last:'Garland',num:'8',pos:'right wing',team:'Vancouver Canucks'},
+ {s:'arty-party',g:'kuzmenko',first:'Andrei',last:'Kuzmenko',num:'96',pos:'left wing',team:'Vancouver Canucks'},
+ {s:'arty-party',g:'lindholm',first:'Elias',last:'Lindholm',num:'23',pos:'center',team:'Vancouver Canucks'},
+ {s:'arty-party',g:'zadorov',first:'Nikita',last:'Zadorov',num:'91',pos:'defense',team:'Vancouver Canucks'},
+ {s:'arty-party',g:'podkolzin',first:'Vasily',last:'Podkolzin',num:'92',pos:'right wing',team:'Vancouver Canucks'},
+ {s:'field-guide',g:'harvey',first:'Caroline',last:'Harvey',num:'4',pos:'defender',team:'Vancouver Goldeneyes'},
+ {s:'sea-to-sky',g:'blackmon',first:'Tristan',last:'Blackmon',num:'33',pos:'defender',team:'Vancouver Whitecaps FC'},
+ {s:'revival',g:'vandeven',first:'Micky',last:'van de Ven',num:'37',pos:'defender',team:'Tottenham Hotspur'},
+ {s:'revival',g:'simons',first:'Xavi',last:'Simons',num:'7',pos:'forward',team:'Tottenham Hotspur'},
+ {s:'revival',g:'grey',first:'Archie',last:'Grey',num:'14',pos:'midfielder',team:'Tottenham Hotspur'},
+ {s:'gold-rush',g:'murray',first:'Jamal',last:'Murray',num:'27',pos:'point guard',team:'Denver Nuggets'},
+ {s:'mile-high',g:'surtain',first:'Pat',last:'Surtain II',num:'2',pos:'cornerback',team:'Denver Broncos'},
+ {s:'wax-pack',g:'clement',first:'Ernie',last:'Clement',num:'22',pos:'third base',team:'Toronto Blue Jays'},
+ {s:'eye-of-the-storm',g:'barrett',first:'Beauden',last:'Barrett',num:'10',pos:'first five-eighth',team:'Hurricanes'}];
 const tslug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const pSer=id=>PSERIES.find(x=>x.id===id),pCol=t=>{const r=TEAMS.find(x=>x[0]===t)||['', '', '#2a1850','#F5B400','#f4f1ec'];return {bg:r[2],ac:r[3],tx:r[4]}};
+const pIn=id=>POST.map((p,i)=>[p,i]).filter(([p])=>p.s===id);
+const PX={t:'Canucks',s:'arty-party'};
+function pexPick(t,s){PX.t=t;const ser=PSERIES.filter(x=>x.t===t);PX.s=s||(ser.find(x=>pIn(x.id).length)||ser[0]||{}).id;const el=document.getElementById('ds-pex');if(el){el.innerHTML=pexHTML();}}
+function pexHTML(){
+ const groups=PSPORTS.map(sp=>[sp,PTEAMS.filter(x=>x.sport===sp)]).filter(([,l])=>l.length);
+ const teamTab=x=>{const c=pCol(x.t),ser=PSERIES.filter(z=>z.t===x.t),n=ser.reduce((a,z)=>a+pIn(z.id).length,0);
+  return `<button class="tab ptab" role="tab" id="ds-team-${tslug(x.t)}" data-pteam="${esc(x.t)}" aria-selected="${x.t===PX.t}" tabindex="${x.t===PX.t?0:-1}" style="--bg:${c.bg};--ac:${c.ac};--tx:${c.tx}"><b>${esc(x.t.toLowerCase())}</b><span>${ser.length} series · ${n} poster${n===1?'':'s'}</span></button>`};
+ const ser=PSERIES.filter(z=>z.t===PX.t),cur=pSer(PX.s)||ser[0],list=cur?pIn(cur.id):[],c=pCol(PX.t);
+ const pin=([p,i],j)=>`<div class="pin" data-pi="${i}" tabindex="0" role="button" aria-label="Inspect ${esc(p.first+' '+p.last)} poster" data-c="big" data-cl="inspect" style="--r:${[-2.5,2,-1.5,2.5,-2,1.5][(i+j)%6]}deg"><i class="tape"></i>${poster(p)}<div class="pcap"><b>${esc(p.first+' '+p.last)}</b><span>#${esc(p.num)} · ${esc(p.pos)}</span></div></div>`;
+ return `<div class="pgroups" role="tablist" aria-label="Teams">${groups.map(([sp,l])=>`<div class="pgroup"><span class="pgl num">${esc(sp)}</span><div class="pgt">${l.map(teamTab).join('')}</div></div>`).join('')}</div>
+  <div class="pbody" style="--bg:${c.bg};--ac:${c.ac}">
+   <div class="psers" role="tablist" aria-label="${esc(PX.t)} series">${ser.map(z=>{const n=pIn(z.id).length;return `<button class="pser" role="tab" id="ds-series-${z.id}" data-pser="${z.id}" aria-selected="${cur&&z.id===cur.id}"><b>${esc(z.name)}</b><span class="num">${n?n+' poster'+(n===1?'':'s'):'coming soon'}</span></button>`}).join('')}</div>
+   <div class="phead"><div><b>${esc(cur?cur.name:'')}</b><span>${esc(cur&&cur.note?cur.note:PX.t.toLowerCase())}</span></div><div class="parr"${list.length<4?' style="visibility:hidden"':''}><button class="pnav" data-pnav="-1" aria-label="Scroll left">←</button><button class="pnav" data-pnav="1" aria-label="Scroll right">→</button></div></div>
+   <div class="shelf" tabindex="0" aria-label="${esc(cur?cur.name:'')} posters">${list.map(pin).join('')}<div class="pghost"><div class="pslot num">${list.length?'next '+esc(cur.name)+' poster':esc(cur?cur.name:'')+' — coming soon'}</div><div class="pcap" aria-hidden="true"><b>&nbsp;</b><span>&nbsp;</span></div></div></div>
+  </div>`}
 function poster(p){
  return `<div class="pcard" role="img" aria-label="${esc(p.first+' '+p.last)}, number ${esc(p.num)}, ${esc(p.pos)}, ${esc(p.team)}"><img src="posters/${esc(p.g)}.webp" alt="" width="1200" height="1600" loading="lazy" decoding="async"></div>`;
 }
@@ -913,12 +976,10 @@ function design(){
 
   <div class="pal" data-r>${[['#1E1036','tile'],['#7B3FE4','mark'],['#F5B400','accent'],['#F4F1EC','paper']].map(([h,l])=>`<div style="--c:${h}"><i></i><span class="num">${h}</span><span>${l}</span></div>`).join('')}</div>`},{id:'ds-lg-other',body:`<p class="tnote">One-offs outside the project family.</p><div class="lgrid">${XLOGO.map(([src,n,d],i)=>`<div class="lcard img" data-r style="--d:${i%4}" tabindex="0"><div class="lin"><div class="lf"><img src="${src}" alt="${esc(n)} logo" loading="lazy" decoding="async"></div><div class="lb"><b>${esc(n.toLowerCase())}</b><span>${esc(d)}</span></div></div><span class="lname">${esc(n)}</span></div>`).join('')}</div>`}])}
 <div class="fmore num">more coming soon</div></div></div></div></div></section>
-  <section class="fold open" id="ds-posters"><button class="ftab" data-fold aria-expanded="true"><span class="num">02</span>posters<span class="cnt">${POST.length} cards · ${Object.keys(SERIES).length} series</span><i>+</i></button>
+  <section class="fold open" id="ds-posters"><button class="ftab" data-fold aria-expanded="true"><span class="num">02</span>posters<span class="cnt">${POST.length} posters · ${PSERIES.length} series</span><i>+</i></button>
   <div class="fbody"><div><div class="fin">
-  <div class="ds-h"><h2 data-r="s">${split('posters')}</h2><p data-r>Player cards in series, one per team. Pick a series, then click a card to inspect it.</p></div>
-  ${(()=>{const S=TEAMS.map(([n,f,bg,ac,tx])=>({n,bg,ac,tx,ps:POST.map((p,i)=>[p,i]).filter(([p])=>p.t===n)})).filter(t=>t.ps.length);
-   return tabbar('Poster series',S.map(t=>({id:'ds-team-'+tslug(t.n),name:SERIES[t.n]||t.n.toLowerCase(),sub:`${t.n.toLowerCase()} · ${t.ps.length} poster${t.ps.length===1?'':'s'}`,style:`--bg:${t.bg};--ac:${t.ac};--tx:${t.tx}`})))
-   +tabpanels(S.map(t=>({id:'ds-team-'+tslug(t.n),body:`<div class="wall sw4" style="--bg:${t.bg}">${t.ps.map(([p,i],j)=>`<div class="pin" data-r data-pi="${i}" tabindex="0" role="button" aria-label="Inspect ${esc(p.first+' '+p.last)} poster" data-c="big" data-cl="inspect" style="--d:${j};--r:${[-3,2,-1.5,3,-2,1.5][(i+j)%6]}deg"><i class="tape"></i>${poster(p)}<div class="pcap"><b>${esc(p.first+' '+p.last)}</b><span>#${esc(p.num)} · ${esc(p.pos)}</span></div></div>`).join('')}<div class="pslot num">next ${esc(SERIES[t.n]||t.n)} poster</div></div>`})))})()}</div></div></div></section>
+  <div class="ds-h"><h2 data-r="s">${split('posters')}</h2><p data-r>Player cards, grouped by sport and team. Each team has its own series; pick one and click a card to inspect it.</p></div>
+  <div class="pex" id="ds-pex" data-r>${pexHTML()}</div></div></div></div></section>
   <section class="fold open" id="ds-graphics"><button class="ftab" data-fold aria-expanded="true"><span class="num">03</span>graphics<span class="cnt">${gfx.length} graphics</span><i>+</i></button>
   <div class="fbody"><div><div class="fin">
   <div class="ds-h"><h2 data-r="s">${split('graphics')}</h2><p data-r>Project banners and site graphics. Click one to open the project.</p></div>
@@ -1024,10 +1085,10 @@ const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 function flip(btn,code){[...btn.children].forEach((el,i)=>{if(code[i]===' ')return;let n=RM?0:5+i*2;const t=()=>{el.textContent=n-->0?CH[Math.random()*36|0]:code[i];if(n>=0)setTimeout(t,45)};t()})}
 function board(){
  let k=0,hold=false;const btns=$$('.code'),bc=$('#bc');
- const bcHTML=i=>{const [c,n,d,t]=REL[i];return `<small>${esc(c)}</small>${esc(n.toLowerCase())}<span class="bd">${esc(d)}</span>${t?`<span class="btp"><b>topics</b>${t.split(', ').map(x=>`<i>${esc(x)}</i>`).join('')}</span>`:''}`};
+ const bcHTML=i=>{const [c,n,d,t]=REL[i];return `<small>${esc(c)}</small>${esc(n.toLowerCase())}${t?`<span class="btp"><b>topics</b>${t.split(', ').map(x=>`<i>${esc(x)}</i>`).join('')}</span>`:`<span class="bd">${esc(d)}</span>`}`};
  const fit=()=>{bc.style.height='auto';let m=0;REL.forEach((_,i)=>{bc.innerHTML=bcHTML(i);m=Math.max(m,bc.scrollHeight)});bc.style.height=m+'px';bc.innerHTML=bcHTML(k)};
  fit();let lw=bc.clientWidth;const ro=new ResizeObserver(()=>{if(bc.clientWidth!==lw){lw=bc.clientWidth;fit()}});ro.observe(bc);observers.push(ro);
- const show=(i,anim)=>{btns.forEach(b=>b.classList.toggle('on',+b.dataset.k===i));bc.innerHTML=bcHTML(i);if(anim)flip(btns[i],c)};
+ const show=(i,anim)=>{btns.forEach(b=>b.classList.toggle('on',+b.dataset.k===i));bc.innerHTML=bcHTML(i);if(anim)flip(btns[i],REL[i][0])};
  setTimeout(()=>btns.forEach((b,i)=>setTimeout(()=>flip(b,REL[i][0]),i*90)),RM?0:900);
  show(0,false);
  btns.forEach(b=>{b.onmouseenter=b.onfocus=()=>{hold=true;k=+b.dataset.k;show(k,true)};b.onmouseleave=b.onblur=()=>{hold=false}});
@@ -1056,7 +1117,8 @@ function render(h){
 }
 const label=h=>{const p=ALL.find(x=>x.id===h);return p?p.title.toLowerCase():(NAV.find(n=>n[0]===h)||[0,h==='contact'?'say hello':'home'])[1]};
 let busy=false,pendJump=null;
-function jumpTo(id){const t=document.getElementById(id);if(!t)return;if(t.matches('[role=tab]'))selTab(t);
+function jumpTo(id){let t=document.getElementById(id);if(!t)return;
+ if(t.dataset.pteam){pexPick(t.dataset.pteam);t=document.getElementById(id)}else if(t.dataset.pser){pexPick(PX.t,t.dataset.pser);t=document.getElementById(id)}else if(t.matches('[role=tab]'))selTab(t);
  for(let f=t.closest('.fold');f;f=f.parentElement.closest('.fold'))if(!f.classList.contains('open')){f.classList.add('open');f.querySelector(':scope>[data-fold]').setAttribute('aria-expanded',true)}
  setTimeout(()=>{const y=t.getBoundingClientRect().top+scrollY-80;lenis?lenis.scrollTo(y):scrollTo({top:y,behavior:RM?'auto':'smooth'})},pendJump===false?0:80)}
 const flushJump=()=>{if(pendJump){const id=pendJump;pendJump=null;setTimeout(()=>jumpTo(id),RM?0:350)}};
@@ -1079,7 +1141,7 @@ const gieLoad=c=>{window.gie=window.gie||function(f){(gie.q=gie.q||[]).push(f)};
  if(!gieJs){gieJs=true;const sc=document.createElement('script');sc.src='https://embed-cdn.gettyimages.com/widgets.js';sc.async=true;document.body.appendChild(sc)}};
 const lbPoster=()=>{const p=POST[lbL[lbI]],c=GETTY(p.g),ph=lbPh&&c,row=(k,v)=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
  const view=ph?`<div class="gwrap"><a id="${c.id}" class="gie-single" href="https://www.gettyimages.com/detail/${c.items}" target="_blank" rel="noopener" style="color:#a7a7a7;text-decoration:none;font-weight:normal!important;border:none;display:inline-block">Embed from Getty Images</a></div>`:poster(p);
- $('#lbs').innerHTML=`<div><div class="pz"><div class="pzc${ph?' ph':''}">${view}</div><dl class="pzi"><h3>${esc(p.first+' '+p.last)}</h3>${row('team',p.team)}${row('number','#'+p.num)}${row('position',p.pos)}${c?row('photo','Getty Images'):''}${c?`<button class="pzt" data-pzt>${ph?'view poster':'view photo'}</button>`:''}</dl></div></div>`;
+ $('#lbs').innerHTML=`<div><div class="pz"><div class="pzc${ph?' ph':''}">${view}</div><dl class="pzi"><h3>${esc(p.first+' '+p.last)}</h3>${row('series',(pSer(p.s)||{}).name||'')}${row('team',p.team)}${row('number','#'+p.num)}${row('position',p.pos)}${c?row('photo','Getty Images'):''}${c?`<button class="pzt" data-pzt>${ph?'view poster':'view photo'}</button>`:''}</dl></div></div>`;
  if(ph)gieLoad(c);
  $('#lbc').textContent=`poster ${pad(lbI+1)} / ${pad(lbL.length)} — ${p.first} ${p.last}, ${p.team.toLowerCase()}`;$('#lb').setAttribute('aria-label','Poster viewer');
  requestAnimationFrame(()=>requestAnimationFrame(()=>$('#lbs>div').classList.add('show')))};
@@ -1089,6 +1151,9 @@ const lbClose=()=>{$('#lb').classList.remove('on');lenis&&lenis.start()};
 document.addEventListener('click',e=>{
  const fdb=e.target.closest('[data-fold]');if(fdb){const f=fdb.closest('.fold'),o=f.classList.toggle('open');fdb.setAttribute('aria-expanded',o);return}
  const tbx=e.target.closest('[role=tab][data-tab]');if(tbx){selTab(tbx);return}
+ const ptb=e.target.closest('[data-pteam]');if(ptb){pexPick(ptb.dataset.pteam);document.getElementById(ptb.id)?.focus();return}
+ const psb=e.target.closest('[data-pser]');if(psb){pexPick(PX.t,psb.dataset.pser);document.getElementById(psb.id)?.focus();return}
+ const pnb=e.target.closest('[data-pnav]');if(pnb){const sh=$('#ds-pex .shelf');sh.scrollBy({left:+pnb.dataset.pnav*sh.clientWidth*.9,behavior:RM?'auto':'smooth'});return}
  const jm=e.target.closest('[data-jump]');
  if(jm){e.preventDefault();const id=jm.dataset.jump;if(document.getElementById(id))jumpTo(id);else{pendJump=id;location.hash=jm.getAttribute('href').slice(1)}return}
  const fb=e.target.closest('[data-f]');if(fb){document.documentElement.style.setProperty('--tf','"'+fb.dataset.f+'"');$$('#fsw button').forEach(b=>b.classList.toggle('on',b===fb));try{localStorage.setItem('tf',fb.dataset.f)}catch(_){};return}
@@ -1100,13 +1165,15 @@ document.addEventListener('click',e=>{
  if(b){$$('.filters button').forEach(x=>x.classList.toggle('on',x===b));drawArchive(b.dataset.cat);return}
  const it=e.target.closest('.ph-it');
  const pn=e.target.closest('.pin[data-pi]');
- if(pn){lbK='po';lbPh=false;lbL=POST.map((_,i)=>i);lbI=+pn.dataset.pi;$('#lb').classList.add('on');lbShow();lenis&&lenis.stop();$('#lbx').focus();return}
+ if(pn){lbK='po';lbPh=false;lbL=pIn(POST[+pn.dataset.pi].s).map(([,i])=>i);lbI=+pn.dataset.pi;$('#lb').classList.add('on');lbShow();lenis&&lenis.stop();$('#lbx').focus();return}
  if(it){lbK='ph';lbL=$$('.ph-it').map(x=>+x.dataset.i);lbI=lbL.indexOf(+it.dataset.i);$('#lb').classList.add('on');lbShow();lenis&&lenis.stop();$('#lbx').focus();return}
  if(e.target.id==='cpy'){navigator.clipboard?.writeText(SITE.email).then(()=>e.target.textContent='copied ✓',()=>e.target.textContent='select it')}
 });
 $('#lbs').addEventListener('click',e=>{if(e.target.closest('[data-pzt]')){lbPh=!lbPh;lbShow();$('#lbs [data-pzt]')?.focus()}});
 $('#lbx').onclick=lbClose;$('#lbp').onclick=()=>lbStep(-1);$('#lbn').onclick=()=>lbStep(1);
-addEventListener('keydown',e=>{const tk=e.target.closest&&e.target.closest('[role=tab]');if(tk&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const l=[...tk.closest('[role=tablist]').querySelectorAll('[role=tab]')],n=l[(l.indexOf(tk)+(e.key==='ArrowRight'?1:-1)+l.length)%l.length];selTab(n);n.focus();e.preventDefault();return}const pf=e.target.closest&&e.target.closest('.pin[data-pi]');if(pf&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pf.click();return}if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbStep(1);if(e.key==='ArrowLeft')lbStep(-1)});
+addEventListener('keydown',e=>{const tk=e.target.closest&&e.target.closest('[role=tab]');
+ if(tk&&(tk.dataset.pteam||tk.dataset.pser)&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const sel=tk.dataset.pteam?'[data-pteam]':'[data-pser]',l=[...document.querySelectorAll('#ds-pex '+sel)],n=l[(l.indexOf(tk)+(e.key==='ArrowRight'?1:-1)+l.length)%l.length];n.click();e.preventDefault();return}
+ if(tk&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const l=[...tk.closest('[role=tablist]').querySelectorAll('[role=tab]')],n=l[(l.indexOf(tk)+(e.key==='ArrowRight'?1:-1)+l.length)%l.length];selTab(n);n.focus();e.preventDefault();return}const pf=e.target.closest&&e.target.closest('.pin[data-pi]');if(pf&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pf.click();return}if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbStep(1);if(e.key==='ArrowLeft')lbStep(-1)});
 
 /* ---------- first load: counter loader, then reveal ---------- */
 render(location.hash.slice(1)||'home');
