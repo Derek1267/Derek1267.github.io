@@ -97,7 +97,7 @@ nav.main a.on{color:var(--ink)}
 .hi{flex:none;height:40px;width:104px;display:grid;place-items:center;border-radius:20px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:14px;font-weight:500}
 .mnu{display:none}#mnav{display:none}
 @media(max-width:820px){header.top .wrap{height:60px;gap:10px}}
-@media(max-width:1240px){nav.main{display:none}.hi{margin-left:auto;width:92px;height:38px}
+@media(max-width:1130px){nav.main{display:none}.hi{margin-left:auto;width:92px;height:38px}
 .mnu{display:grid;place-items:center;flex:none;width:42px;height:42px;border:1px solid var(--rule);border-radius:50%;background:none;color:var(--ink);cursor:pointer;position:relative;z-index:42}
 .mnu i{position:absolute;left:12px;right:12px;height:2px;background:currentColor;border-radius:2px;transition:transform .45s var(--e),top .45s var(--e)}.mnu i:first-child{top:16px}.mnu i:last-child{top:24px}
 html.navopen .mnu{color:#f4f1ec;border-color:rgba(244,241,236,.35)}html.navopen .mnu i:first-child{top:20px;transform:rotate(45deg)}html.navopen .mnu i:last-child{top:20px;transform:rotate(-45deg)}
@@ -353,7 +353,7 @@ details>div{padding:0 0 18px;color:var(--mute);animation:dd .6s var(--e)}
 .shot{background:#120c1f}.shot.dk img{object-fit:contain!important;object-position:50% 50%!important}.shot.ct{background:#fff}.shot.ct img{object-fit:contain!important;padding:4%}
 .lead{aspect-ratio:16/9;display:grid;overflow:hidden;border:1px solid var(--rule);border-radius:6px}
 .card .pw{border-radius:6px;border:0}.card .pw .bn{transition:none}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px} .csw{display:inline-grid;grid-template-columns:repeat(2,140px);gap:4px;padding:4px;border:1px solid var(--rule);border-radius:26px;margin-bottom:clamp(24px,3vw,36px)}.csw a{height:40px;display:grid;place-items:center;border-radius:20px;text-decoration:none;color:var(--mute);font-size:15px;transition:background .25s,color .25s}.csw a:hover{color:var(--ink)}.csw a.on{background:var(--ink);color:var(--bg)}
 .rl{border-top:1px solid var(--ink);container-type:inline-size}.rr{display:grid;grid-template-columns:minmax(0,1fr) var(--dw,152px);gap:16px;align-items:center;height:58px;border-bottom:1px solid var(--rule);font-size:16.5px;text-decoration:none}
 a.rr:hover{color:var(--pur)}.rr .num{text-align:right;color:var(--pur);font-size:13px}
 @media(max-width:600px){.rr{height:84px;grid-template-columns:minmax(0,1fr);gap:4px;align-content:center}.rr .num{text-align:left}}
@@ -618,7 +618,7 @@ const SPORTS=[
   {n:'Track & field',ctx:'District meets',pos:'100m · 200m · 400m · long jump'}
 ];
 const HIKES=[
-  {n:'Panorama Ridge',note:'the biggest one I’ve done',img:''},
+  {n:'Panorama Ridge',note:'',img:''},
   {n:'Golden Ears',note:'',img:''},
   {n:'Mount Cheam',note:'',img:''},
   {n:'Flora Peak',note:'',img:''}
@@ -761,7 +761,9 @@ const DESIGN=[
 ];
 /* ============================================================ */
 
-const NAV=[['home','home'],['about','about'],['athletics','athletics'],['sports-data','sports data'],['projects','projects'],['photography','photography'],['design','design'],['resume','resume']];
+const NAV=[['home','home'],['about','about'],['athletics','athletics'],['sports-data','sports data'],['projects','projects'],['creative','creative'],['resume','resume']];
+const SUBL={photography:'photography',design:'design',creative:'creative'};
+const CSW=cur=>`<div class="csw" data-r>${[['design','design'],['photography','photography']].map(([h,t])=>`<a href="#${h}" class="${h===cur?'on':''}" data-c="link">${t}</a>`).join('')}</div>`;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -939,7 +941,7 @@ function athletics(){
   <div class="spc">${SPORTS.map((x,i)=>`<div class="sp" data-r style="--d:${i%4}"><span class="label">${esc(x.ctx)}</span><b>${esc(x.n.toLowerCase())}</b><span class="num">${esc(x.pos)}</span></div>`).join('')}</div>
   <p class="xc" data-r style="margin-top:20px">I still train regularly for rugby and athletics, building on the varsity training regimen I followed with the UBC Okanagan Heat.</p>
   <h2 data-r="s" style="margin-top:72px">${split('hiking')}</h2>
-  <div class="hk">${HIKES.map((x,i)=>`<div class="hkc" data-r style="--d:${i%4}">${plate(x.n,'',x.img,'50% 50%')}<b>${esc(x.n.toLowerCase())}</b><span class="num">${esc(x.note)||'&nbsp;'}</span></div>`).join('')}</div>
+  <div class="hk">${HIKES.map((x,i)=>`<div class="hkc" data-r style="--d:${i%4}">${plate(x.n,'',x.img,'50% 50%')}<b>${esc(x.n.toLowerCase())}</b>${x.note?`<span class="num">${esc(x.note)}</span>`:''}</div>`).join('')}</div>
  </div></div>`;
 }
 function photography(){
@@ -947,7 +949,7 @@ function photography(){
  CHAP.forEach(c=>{const l=PHOTOS.filter(p=>p.cat===c);
   html.push(`<div class="sl ch${l.length?'':' soon'}" id="ch-${c}" style="z-index:${html.length+1}"><div class="chx"><span class="num">${pad(CHAP.indexOf(c)+1)} / ${pad(CHAP.length)}</span><h2>${esc(c)}</h2><span class="num">${l.length?`${l.length} photo${l.length>1?'s':''}`:'coming soon'}</span></div></div>`);
   l.forEach(p=>{k++;html.push(`<div class="sl" id="sl-${k}" style="z-index:${html.length+1}"><div class="sbg"><img src="${esc(p.src)}" alt="" loading="${k<2?'eager':'lazy'}"></div><img class="sfg" src="${esc(p.src)}" alt="${esc(p.title)}" loading="lazy"><div class="scap"><span class="num">${pad(k)} / ${pad(n)} · ${esc(c)}</span><h2>${esc(p.title)}</h2></div></div>`)})});
- return `<div class="wrap"><div class="page-h"><h1 data-r="s">${split('photography')}</h1><p data-r style="--d:3">Coming soon.</p>
+ return `<div class="wrap"><div class="page-h">${CSW('photography')}<h1 data-r="s">${split('photography')}</h1><p data-r style="--d:3">Coming soon.</p>
   <div class="btns" data-r style="--d:4">${CHAP.map(c=>`<button class="more" data-go="ch-${c}" data-c="link">${esc(c)} <span>↓</span></button>`).join('')}</div></div></div>
  <section class="imm" id="imm">${html.join('')}</section>
  <nav class="rail" id="rail" aria-label="Photo chapters">${CHAP.map(c=>`<button data-go="ch-${c}" aria-label="${esc(c)}"><span class="num">${esc(c)}</span></button>`).join('')}</nav>`}
@@ -1023,7 +1025,7 @@ function design(){
  const LG=[['pick-six','Pick Six','bracket + six'],['shootaround','Shootaround','five balls, one path'],['headcount','Headcount','tally marks, struck through'],['rookie-season','Rookie Season','four sports, one ball'],['commissioner','Commissioner','the draft board'],['called-it','Called It','crystal ball, trending up'],['ticketscout','TicketScout','a ticket under the glass']];
  const XLOGO=[['logos/rams-sweets.png',"Ram's Sweets",'a candy-pink wordmark',['#FFC1CC','#E8141B','#FFFFFF']],['logos/love-and-dreams.webp','Love and Dreams','record cover, Vancouver',['#3A4A3A','#D9452B','#F4F1EC']]];
  const gfx=[...WORK,...DATA].filter(p=>p.img).sort((a,b)=>!!a.blogo-!!b.blogo);
- return `<div class="wrap"><div class="page-h"><h1 data-r="s">${split('design')}</h1><p data-r style="--d:3">Logos, posters and graphics — the visual side of everything I build.</p>
+ return `<div class="wrap"><div class="page-h">${CSW('design')}<h1 data-r="s">${split('design')}</h1><p data-r style="--d:3">Logos, posters and graphics — the visual side of everything I build.</p>
   <div class="btns" data-r style="--d:4">${['logos','posters','graphics'].map(c=>`<a class="more" href="#design" data-jump="ds-${c}" data-c="link">${c} <span>↓</span></a>`).join('')}</div></div></div>
  <div class="wrap band" style="padding-top:0">
   <section class="fold open" id="ds-logos"><button class="ftab" data-fold aria-expanded="true"><span class="num">01</span>logos<span class="cnt">${LG.length+1+XLOGO.length} marks</span><i>+</i></button>
@@ -1160,10 +1162,11 @@ function board(){
 const VIEWS={home,about,athletics,'sports-data':sportsIndex,projects:projIndex,photography,design,resume,contact};
 function render(h){
  observers.splice(0).forEach(o=>o.disconnect());clearInterval(clockT);clearInterval(rotT);clearInterval(boardT);clearInterval(window.__hr);
+ if(h==='creative')h='design';
  const d=DATA.find(p=>p.id===h),w=WORK.find(p=>p.id===h);
  if(!d&&!w&&!VIEWS[h])h='home';
  $('#view').innerHTML=d?dataPage(d):w?workPage(w):VIEWS[h]();
- const sect=d?'sports-data':w?'projects':h;
+ const sect=d?'sports-data':w?'projects':(h==='photography'||h==='design')?'creative':h;
  $$('#nav a,#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.h===sect));
  document.title=(d||w?(d||w).title+' — ':'')+'Derek';
  if(h==='about')board();
@@ -1176,9 +1179,9 @@ function render(h){
  if(h==='photography')onScroll();
  if(h==='sports-data')lab();
  toTop();lastY=0;hdr.classList.remove('hide');
- return d?d.title:w?w.title:(NAV.find(n=>n[0]===h)||['','contact'])[1];
+ return d?d.title:w?w.title:(NAV.find(n=>n[0]===h)||['',SUBL[h]||'contact'])[1];
 }
-const label=h=>{const p=ALL.find(x=>x.id===h);return p?p.title.toLowerCase():(NAV.find(n=>n[0]===h)||[0,h==='contact'?'say hello':'home'])[1]};
+const label=h=>{const p=ALL.find(x=>x.id===h);return p?p.title.toLowerCase():(NAV.find(n=>n[0]===h)||[0,SUBL[h]||(h==='contact'?'say hello':'home')])[1]};
 let busy=false,pendJump=null;
 function jumpTo(id){let t=document.getElementById(id);if(!t)return;
  if(t.dataset.pteam){pexPick(t.dataset.pteam);t=document.getElementById(id)}else if(t.dataset.pser){pexPick(PX.t,t.dataset.pser);t=document.getElementById(id)}else if(t.matches('[role=tab]'))selTab(t);
